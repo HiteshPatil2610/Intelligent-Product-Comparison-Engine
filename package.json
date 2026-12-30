@@ -8,7 +8,9 @@
   "scripts": {
     "dev": "concurrently -k -n web,api \"npm run dev -w client\" \"npm run dev -w server\"",
     "build": "npm run build -w client",
-    "test": "npm test -w server"
+    "test": "npm test -w server",
+    "seed": "npm run seed -w server",
+    "test:db": "npm run test:db -w server"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

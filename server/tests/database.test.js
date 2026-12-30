@@ -1,0 +1,26 @@
+import { expect, it } from 'vitest'
+import mongoose from 'mongoose'
+import { MongoMemoryServer } from 'mongodb-memory-server-core'
+import { Product } from '../src/catalogue/product.js'
+import { seedProducts } from '../src/catalogue/seedProducts.js'
+import { samples } from '../src/catalogue/samples.js'
+
+it('seeds once, enforces unique SKUs and preserves edits on a second run', async () => {
+  const db = await MongoMemoryServer.create()
+  try {
+    await mongoose.connect(db.getUri('catalogue_test'))
+    expect(await seedProducts()).toBe(12)
+    for (const category of ['headphones', 'power-banks']) {
+      expect(await Product.countDocuments({ category })).toBe(6)
+    }
+    await expect(Product.create(samples[0])).rejects.toMatchObject({ code: 11000 })
+    const filter = { sku: samples[0].sku }
+    await Product.updateOne(filter, { $set: { pricePaise: 12345 } })
+    expect(await seedProducts()).toBe(0)
+    expect(await Product.countDocuments()).toBe(12)
+    expect((await Product.findOne(filter)).pricePaise).toBe(12345)
+  } finally {
+    await mongoose.disconnect()
+    await db.stop()
+  }
+}, 600000)

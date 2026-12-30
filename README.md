@@ -2,9 +2,9 @@
 
 **Raccoon Compare** will help shoppers compare two to four products by price and features, then rank them according to personal priorities.
 
-## Phase 1 · Application foundation
+## Phase 2 · Product catalogue
 
-The current page checks the Express API and MongoDB connection. Product data, scoring and sharing are planned for later phases.
+The current page checks the Express API and MongoDB connection. The backend now defines 12 fictional products. Browsing, scoring and sharing are planned for later phases.
 
 ## Run locally
 
@@ -32,3 +32,9 @@ The API can start without credentials for the initial smoke test. To enable Mong
 
 - `npm.cmd test` runs Vitest and Supertest for health, JSON 404 responses and malformed JSON.
 - `npm.cmd run build` creates the production frontend in client/dist. A deployed frontend will need /api routed to the backend.
+
+## Load the demo catalogue
+
+Set MONGODB_URI in server/.env to a development database dedicated to this project, including the database name raccoon_compare. Run `npm.cmd run seed` from the root. This inserts missing SKUs and preserves existing products. Six wireless headphones and six power banks illustrate different feature tradeoffs. Prices are stored in integer paise. An absent specification means unknown.
+
+Run `npm.cmd test` for offline tests including category validation and mocked seed operations. The separate `npm.cmd run test:db` integration test downloads a MongoDB executable on first use (about 882 MB on Windows) and requires permission to run it. It uses a temporary database independent of Atlas.
