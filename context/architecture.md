@@ -14,6 +14,8 @@ server/
   src/app.js                  Express routes, Helmet and JSON errors
   src/catalogue/
     categories.js             criteria, units, directions and weights
+    routes.js                 category and product endpoints with Zod checks
+    repository.js             MongoDB and demo read operations
     product.js                Mongoose model and Zod specification checks
     samples.js                fictional product rows
     seedProducts.js           insert-only upserts keyed by SKU
@@ -38,6 +40,6 @@ With a blank MONGODB_URI the API starts without MongoDB. An invalid configured c
 | npm.cmd run test:db | Run isolated MongoDB integration test |
 | npm.cmd run build | Build the frontend |
 
-## Proposed API
+## Catalogue API
 
-Next add GET /api/categories, GET /api/products with search and category filters, and GET /api/products/:sku. Later add POST /api/compare and POST /api/comparisons with GET /api/comparisons/:shareId. These endpoints are planned.
+Implemented GET /api/categories, GET /api/products with search and category filters, and GET /api/products/:sku. Later add POST /api/compare and POST /api/comparisons with GET /api/comparisons/:shareId. Only the comparison endpoints remain planned. Run npm.cmd run demo for the sample API alone. See the [API examples](../README.md).

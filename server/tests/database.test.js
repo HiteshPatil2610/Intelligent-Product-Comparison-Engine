@@ -1,3 +1,5 @@
+import request from 'supertest'
+import { createApp } from '../src/app.js'
 import { expect, it } from 'vitest'
 import mongoose from 'mongoose'
 import { MongoMemoryServer } from 'mongodb-memory-server-core'
@@ -14,6 +16,10 @@ it('seeds once, enforces unique SKUs and preserves edits on a second run', async
       expect(await Product.countDocuments({ category })).toBe(6)
     }
     await expect(Product.create(samples[0])).rejects.toMatchObject({ code: 11000 })
+    const app = createApp(() => 'connected')
+    const result = await request(app).get('/api/products?category=headphones&search=vela').expect(200)
+    expect(result.body.map(item => item.sku)).toEqual(['HP-01', 'HP-02'])
+    await request(app).get('/api/products/HP-01').expect(200, samples[0])
     const filter = { sku: samples[0].sku }
     await Product.updateOne(filter, { $set: { pricePaise: 12345 } })
     expect(await seedProducts()).toBe(0)

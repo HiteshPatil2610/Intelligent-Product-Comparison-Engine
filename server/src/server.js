@@ -1,3 +1,4 @@
+import { sampleCatalogue } from './catalogue/repository.js'
 import 'dotenv/config'
 import mongoose from 'mongoose'
 import { z } from 'zod'
@@ -14,7 +15,8 @@ if (!config.success) {
 }
 
 const { PORT, MONGODB_URI } = config.data
-if (MONGODB_URI) {
+const demo = process.argv.includes('--demo')
+if (MONGODB_URI && !demo) {
   try {
     await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 8000 })
   } catch {
@@ -24,11 +26,12 @@ if (MONGODB_URI) {
 }
 
 function databaseStatus() {
+  if (demo) return 'demo'
   if (!MONGODB_URI) return 'unconfigured'
   return mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
 }
 
-const server = createApp(databaseStatus).listen(PORT, '127.0.0.1', () => {
+const server = createApp(databaseStatus, demo ? sampleCatalogue : undefined).listen(PORT, '127.0.0.1', () => {
   console.log(`API listening on http://127.0.0.1:${PORT} (MongoDB: ${databaseStatus()})`)
 })
 

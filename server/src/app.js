@@ -1,7 +1,9 @@
+import { catalogueRoutes } from './catalogue/routes.js'
+import { mongoCatalogue } from './catalogue/repository.js'
 import express from 'express'
 import helmet from 'helmet'
 
-export function createApp(databaseStatus) {
+export function createApp(databaseStatus, catalogue = mongoCatalogue) {
   const app = express()
   app.use(helmet())
   app.use(express.json({ limit: '32kb' }))
@@ -10,6 +12,9 @@ export function createApp(databaseStatus) {
     res.set('Cache-Control', 'no-store')
     res.json({ status: 'ok', database: databaseStatus() })
   })
+
+  const available = () => catalogue !== mongoCatalogue || databaseStatus() === 'connected'
+  app.use('/api', catalogueRoutes(catalogue, available))
 
   app.use((_req, res) => res.status(404).json({ error: 'Route not found' }))
 

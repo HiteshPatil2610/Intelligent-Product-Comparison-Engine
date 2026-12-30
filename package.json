@@ -10,7 +10,8 @@
     "build": "npm run build -w client",
     "test": "npm test -w server",
     "seed": "npm run seed -w server",
-    "test:db": "npm run test:db -w server"
+    "test:db": "npm run test:db -w server",
+    "demo": "npm run demo -w server"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

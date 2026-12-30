@@ -2,13 +2,14 @@
 
 ## Current handoff
 
-Phase 2 catalogue code is present. A successful MongoDB seed remains unverified. The last observed local catalogue commit was 0a75520, one commit ahead of origin/main at inspection. Check Git status for the latest state.
+Phase 3 catalogue routes are implemented and verified in demo mode. MongoDB seeding and queries still need live verification.
 
 | Area | Last recorded evidence |
 |---|---|
 | Phase 1 | Frontend build, health endpoint and Vite proxy passed |
 | Phase 2 | 12 fictional products, category metadata, validation and seed command implemented |
-| Offline tests | 14 passed, including mocked insert-only operations |
+| Phase 3 | Demo HTTP checks passed for combined search and category filtering and SKU lookup. Frontend build passed. |
+| Offline tests | 30 passed across four files |
 | Database integration | Windows Application Control blocked the temporary MongoDB executable |
 | Atlas | Connection and sample insertion not yet verified |
 | Assessment | Code0 activity evidence, final screenshots and submission pending |
@@ -17,7 +18,7 @@ Phase 2 catalogue code is present. A successful MongoDB seed remains unverified.
 
 1. Confirm a development database is configured locally. Verify GET /api/health reports connected without printing the URI.
 2. Run the seed on a dedicated demo database. A fresh catalogue should insert 12, then 0 on a second run. Verify six products per category.
-3. Implement catalogue endpoints and test search, filtering, invalid input, unknown SKUs and unavailable database handling.
+3. Check the MongoDB-backed endpoints against the [demo examples](../README.md).
 4. Implement and test the [ranking algorithm](comparison-engine.md), then the comparison UI and saved snapshots.
 5. Complete workflow tests, documentation and submission evidence.
 

@@ -7,7 +7,8 @@
     "start": "node src/server.js",
     "test": "vitest run --exclude tests/database.test.js",
     "seed": "node src/seed.js",
-    "test:db": "vitest run tests/database.test.js"
+    "test:db": "vitest run tests/database.test.js",
+    "demo": "node src/server.js --demo"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

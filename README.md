@@ -2,7 +2,7 @@
 
 **Raccoon Compare** will help shoppers compare two to four products by price and features, then rank them according to personal priorities.
 
-## Phase 2 · Product catalogue
+## Phase 3 · Catalogue API
 
 The current page checks the Express API and MongoDB connection. The backend now defines 12 fictional products. Browsing, scoring and sharing are planned for later phases.
 
@@ -16,6 +16,19 @@ npm.cmd run dev
 ```
 
 Open [the development page](http://127.0.0.1:5173). Stop both processes with Ctrl+C. On macOS or Linux use npm in place of npm.cmd.
+
+## Try the API without Atlas
+
+Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with twelve sample products. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
+
+| GET path | Response |
+|---|---|
+| /api/categories | Category definitions, units and default weights |
+| /api/products | Array of products sorted by SKU |
+| /api/products?category=headphones&search=vela | Two sample headphones |
+| /api/products/PB-01 | One product with price in paise |
+
+Search matches literal text in names or brands, ignoring case. Supply one nonblank search term of up to 80 characters and an optional category of headphones or power-banks. No matches yield an empty array. Invalid input returns 400, a missing product returns 404 and unavailable MongoDB in normal mode returns 503. Category definitions are available offline.
 
 ## Connect MongoDB
 
