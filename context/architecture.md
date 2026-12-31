@@ -19,6 +19,8 @@ server/
     product.js                Mongoose model and Zod specification checks
     samples.js                fictional product rows
     seedProducts.js           insert-only upserts keyed by SKU
+  src/comparison/compare.js  request validation and catalogue lookup
+  src/comparison/rank.js     pure weighted scoring and explanations
   src/seed.js                 seed command and connection lifecycle
   tests/                      API, model, seed and database checks
 ```
@@ -42,4 +44,6 @@ With a blank MONGODB_URI the API starts without MongoDB. An invalid configured c
 
 ## Catalogue API
 
-Implemented GET /api/categories, GET /api/products with search and category filters, and GET /api/products/:sku. Later add POST /api/compare and POST /api/comparisons with GET /api/comparisons/:shareId. Only the comparison endpoints remain planned. Run npm.cmd run demo for the sample API alone. See the [API examples](../README.md).
+Implemented GET /api/categories, GET /api/products with search and category filters, and GET /api/products/:sku. POST /api/compare returns a ranking without storing data. POST /api/comparisons and GET /api/comparisons/:shareId are planned for saved snapshots. Run npm.cmd run demo for the sample API alone. See the [API examples](../README.md).
+
+The comparison page now uses the shared scoring module for instant priority changes. Both the browser and the Express API use the same calculations. The catalogue request supplies the browser snapshot. The API remains responsible for trusted database lookups when called.

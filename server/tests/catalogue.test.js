@@ -12,14 +12,14 @@ it('serves category metadata even without MongoDB', async () => {
   expect(body['power-banks'].common.pricePaise.direction).toBe('lower')
 })
 
-it('lists twelve products ordered by SKU', async () => {
+it('lists all seeded products ordered by SKU', async () => {
   const { body } = await request(app).get('/api/products').expect(200)
-  expect(body).toHaveLength(12)
+  expect(body).toHaveLength(83)
   expect(body.map(p => p.sku)).toEqual(body.map(p => p.sku).sort())
 })
 
 it.each([
-  [{ category: 'power-banks' }, 6],
+  [{ category: 'power-banks' }, 8],
   [{ search: '  vELa ' }, 4],
   [{ search: 'Drift', category: 'headphones' }, 2],
   [{ search: 'Drift', category: 'power-banks' }, 0],

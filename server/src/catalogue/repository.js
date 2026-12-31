@@ -19,6 +19,9 @@ export const mongoCatalogue = {
   },
   bySku(sku) {
     return Product.findOne({ sku }, fields).lean().exec()
+  },
+  bySkus(skus) {
+    return Product.find({ sku: { $in: skus } }, fields).lean().exec()
   }
 }
 
@@ -32,5 +35,8 @@ export const sampleCatalogue = {
   },
   bySku(sku) {
     return samples.find(item => item.sku === sku)
+  },
+  bySkus(skus) {
+    return samples.filter(item => skus.includes(item.sku))
   }
 }

@@ -1,3 +1,4 @@
+import { compareHandler } from './comparison/compare.js'
 import { catalogueRoutes } from './catalogue/routes.js'
 import { mongoCatalogue } from './catalogue/repository.js'
 import express from 'express'
@@ -14,6 +15,7 @@ export function createApp(databaseStatus, catalogue = mongoCatalogue) {
   })
 
   const available = () => catalogue !== mongoCatalogue || databaseStatus() === 'connected'
+  app.post('/api/compare', compareHandler(catalogue, available))
   app.use('/api', catalogueRoutes(catalogue, available))
 
   app.use((_req, res) => res.status(404).json({ error: 'Route not found' }))

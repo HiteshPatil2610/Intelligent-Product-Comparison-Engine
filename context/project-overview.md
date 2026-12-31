@@ -6,7 +6,7 @@ Raccoon Compare helps a shopper choose between similar products when price, batt
 
 The first catalogue contains six fictional wireless headphones and six fictional power banks. The goal is a standalone MERN application with transparent scoring, a responsive comparison table and shareable results.
 
-The current frontend checks service health. The server exposes catalogue queries through MongoDB or an explicit read-only demo mode. See [progress](progress-tracker.md) for verification and remaining work.
+The frontend compares selected products. The catalogue also contains three Apple phones with manufacturer and benchmark links. The server exposes catalogue queries and weighted comparisons through MongoDB or an explicit read-only demo mode. See [progress](progress-tracker.md) for verification and remaining work.
 
 ## Future reuse
 

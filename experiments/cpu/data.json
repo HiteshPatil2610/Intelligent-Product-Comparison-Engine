@@ -1,0 +1,347 @@
+{
+  "releaseSource": "https://support.apple.com/en-in/108044",
+  "rows": [
+    {
+      "id": "iphone-8",
+      "year": 2017,
+      "chip": "Apple A11 Bionic",
+      "mhz": 2390,
+      "cores": 6,
+      "multiCore": 0,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-8"
+    },
+    {
+      "id": "iphone-8-plus",
+      "year": 2017,
+      "chip": "Apple A11 Bionic",
+      "mhz": 2390,
+      "cores": 6,
+      "multiCore": 0,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-8-plus"
+    },
+    {
+      "id": "iphone-x",
+      "year": 2017,
+      "chip": "Apple A11 Bionic",
+      "mhz": 2390,
+      "cores": 6,
+      "multiCore": 1998,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-x"
+    },
+    {
+      "id": "iphone-xr",
+      "year": 2018,
+      "chip": "Apple A12 Bionic",
+      "mhz": 2490,
+      "cores": 6,
+      "multiCore": 2442,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-xr"
+    },
+    {
+      "id": "iphone-xs",
+      "year": 2018,
+      "chip": "Apple A12 Bionic",
+      "mhz": 2490,
+      "cores": 6,
+      "multiCore": 2667,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-xs"
+    },
+    {
+      "id": "iphone-xs-max",
+      "year": 2018,
+      "chip": "Apple A12 Bionic",
+      "mhz": 2490,
+      "cores": 6,
+      "multiCore": 2590,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-xs-max"
+    },
+    {
+      "id": "iphone-11",
+      "year": 2019,
+      "chip": "Apple A13 Bionic",
+      "mhz": 2660,
+      "cores": 6,
+      "multiCore": 3296,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-11"
+    },
+    {
+      "id": "iphone-11-pro",
+      "year": 2019,
+      "chip": "Apple A13 Bionic",
+      "mhz": 2660,
+      "cores": 6,
+      "multiCore": 3264,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-11-pro"
+    },
+    {
+      "id": "iphone-11-pro-max",
+      "year": 2019,
+      "chip": "Apple A13 Bionic",
+      "mhz": 2660,
+      "cores": 6,
+      "multiCore": 3432,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-11-pro-max"
+    },
+    {
+      "id": "iphone-12",
+      "year": 2020,
+      "chip": "Apple A14 Bionic",
+      "mhz": 2990,
+      "cores": 6,
+      "multiCore": 4272,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-12"
+    },
+    {
+      "id": "iphone-12-mini",
+      "year": 2020,
+      "chip": "Apple A14 Bionic",
+      "mhz": 2990,
+      "cores": 6,
+      "multiCore": 4306,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-12-mini"
+    },
+    {
+      "id": "iphone-12-pro",
+      "year": 2020,
+      "chip": "Apple A14 Bionic",
+      "mhz": 2990,
+      "cores": 6,
+      "multiCore": 4509,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-12-pro"
+    },
+    {
+      "id": "iphone-12-pro-max",
+      "year": 2020,
+      "chip": "Apple A14 Bionic",
+      "mhz": 2990,
+      "cores": 6,
+      "multiCore": 4722,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-12-pro-max"
+    },
+    {
+      "id": "iphone-13",
+      "year": 2021,
+      "chip": "Apple A15 Bionic",
+      "mhz": 3230,
+      "cores": 6,
+      "multiCore": 4973,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-13"
+    },
+    {
+      "id": "iphone-13-mini",
+      "year": 2021,
+      "chip": "Apple A15 Bionic",
+      "mhz": 3230,
+      "cores": 6,
+      "multiCore": 5019,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-13-mini"
+    },
+    {
+      "id": "iphone-13-pro",
+      "year": 2021,
+      "chip": "Apple A15 Bionic",
+      "mhz": 3230,
+      "cores": 6,
+      "multiCore": 5473,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-13-pro"
+    },
+    {
+      "id": "iphone-13-pro-max",
+      "year": 2021,
+      "chip": "Apple A15 Bionic",
+      "mhz": 3230,
+      "cores": 6,
+      "multiCore": 5483,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-13-pro-max"
+    },
+    {
+      "id": "iphone-14",
+      "year": 2022,
+      "chip": "Apple A15 Bionic",
+      "mhz": 3230,
+      "cores": 6,
+      "multiCore": 5377,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-14"
+    },
+    {
+      "id": "iphone-14-plus",
+      "year": 2022,
+      "chip": "Apple A15 Bionic",
+      "mhz": 3230,
+      "cores": 6,
+      "multiCore": 5428,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-14-plus"
+    },
+    {
+      "id": "iphone-14-pro",
+      "year": 2022,
+      "chip": "Apple A16 Bionic",
+      "mhz": 3460,
+      "cores": 6,
+      "multiCore": 6414,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-14-pro"
+    },
+    {
+      "id": "iphone-14-pro-max",
+      "year": 2022,
+      "chip": "Apple A16 Bionic",
+      "mhz": 3460,
+      "cores": 6,
+      "multiCore": 6382,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-14-pro-max"
+    },
+    {
+      "id": "iphone-15",
+      "year": 2023,
+      "chip": "Apple A16 Bionic",
+      "mhz": 3460,
+      "cores": 6,
+      "multiCore": 5990,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-15"
+    },
+    {
+      "id": "iphone-15-plus",
+      "year": 2023,
+      "chip": "Apple A16 Bionic",
+      "mhz": 3460,
+      "cores": 6,
+      "multiCore": 6003,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-15-plus"
+    },
+    {
+      "id": "iphone-15-pro",
+      "year": 2023,
+      "chip": "Apple A17 Pro",
+      "mhz": 3780,
+      "cores": 6,
+      "multiCore": 6820,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-15-pro"
+    },
+    {
+      "id": "iphone-15-pro-max",
+      "year": 2023,
+      "chip": "Apple A17 Pro",
+      "mhz": 3780,
+      "cores": 6,
+      "multiCore": 6840,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-15-pro-max"
+    },
+    {
+      "id": "iphone-16",
+      "year": 2024,
+      "chip": "Apple A18",
+      "mhz": 4040,
+      "cores": 6,
+      "multiCore": 7620,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-16"
+    },
+    {
+      "id": "iphone-16-plus",
+      "year": 2024,
+      "chip": "Apple A18",
+      "mhz": 4040,
+      "cores": 6,
+      "multiCore": 7598,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-16-plus"
+    },
+    {
+      "id": "iphone-16-pro",
+      "year": 2024,
+      "chip": "Apple A18 Pro",
+      "mhz": 4040,
+      "cores": 6,
+      "multiCore": 7813,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-16-pro"
+    },
+    {
+      "id": "iphone-16-pro-max",
+      "year": 2024,
+      "chip": "Apple A18 Pro",
+      "mhz": 4040,
+      "cores": 6,
+      "multiCore": 7723,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-16-pro-max"
+    },
+    {
+      "id": "iphone-16e",
+      "year": 2025,
+      "chip": "Apple A18",
+      "mhz": 4060,
+      "cores": 6,
+      "multiCore": 7302,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-16e"
+    },
+    {
+      "id": "iphone-17",
+      "year": 2025,
+      "chip": "Apple A19",
+      "mhz": 4260,
+      "cores": 6,
+      "multiCore": 8341,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-17"
+    },
+    {
+      "id": "iphone-17-pro",
+      "year": 2025,
+      "chip": "Apple A19 Pro",
+      "mhz": 4260,
+      "cores": 6,
+      "multiCore": 8800,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-17-pro"
+    },
+    {
+      "id": "iphone-17-pro-max",
+      "year": 2025,
+      "chip": "Apple A19 Pro",
+      "mhz": 4260,
+      "cores": 6,
+      "multiCore": 8808,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-17-pro-max"
+    },
+    {
+      "id": "iphone-air",
+      "year": 2025,
+      "chip": "Apple A19 Pro",
+      "mhz": 4260,
+      "cores": 6,
+      "multiCore": 8462,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-air"
+    },
+    {
+      "id": "iphone-17e",
+      "year": 2026,
+      "chip": "Apple A19",
+      "mhz": 3020,
+      "cores": 6,
+      "multiCore": 8028,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-17e"
+    },
+    {
+      "id": "iphone-18-pro",
+      "year": 2026,
+      "chip": "Apple A20 Pro",
+      "mhz": 4920,
+      "cores": 6,
+      "multiCore": 11222,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-18-pro"
+    },
+    {
+      "id": "iphone-18-pro-max",
+      "year": 2026,
+      "chip": "Apple A20 Pro",
+      "mhz": 4920,
+      "cores": 6,
+      "multiCore": 11263,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-18-pro-max"
+    },
+    {
+      "id": "iphone-duo",
+      "year": 2026,
+      "chip": "Apple A20 Pro",
+      "mhz": 4920,
+      "cores": 6,
+      "multiCore": 10797,
+      "benchmark": "https://browser.geekbench.com/ios_devices/iphone-duo"
+    }
+  ]
+}

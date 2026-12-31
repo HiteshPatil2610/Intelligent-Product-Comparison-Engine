@@ -1,10 +1,34 @@
 # Intelligent-Product-Comparison-Engine
 
-**Raccoon Compare** will help shoppers compare two to four products by price and features, then rank them according to personal priorities.
+**Raccoon Compare** helps shoppers compare two to four products by price and features, then rank them according to personal priorities.
 
-## Phase 3 · Catalogue API
+## Phase 4 · Comparison API
 
-The current page checks the Express API and MongoDB connection. The backend now defines 12 fictional products. Browsing, scoring and sharing are planned for later phases.
+The catalogue contains 67 real products across 15 categories. Each comparison links to the manufacturer, and phones and tablets include Geekbench snapshots. Two separate demo categories contain 16 fictional accessories. Use Differences only and Show points to inspect the results. Connection diagnostics live at /status.
+
+| Category | Models | Usage presets |
+| --- | ---: | --- |
+| Smartphones | 6 | Gaming, Photography, Travel, Productivity |
+| Headphones | 5 | Travel, Work calls, Music |
+| Smartwatches | 5 | Outdoors, Daily wear |
+| Laptops | 5 | Productivity, Gaming, Travel |
+| Gaming mice | 5 | Competitive gaming, Productivity |
+| Game controllers | 5 | Competitive, Couch gaming |
+| Power banks | 4 | Travel, Fast charging |
+| Processors | 4 | Gaming, Rendering, Compact PC |
+| Graphics cards | 4 | Ray tracing, Local AI, Video editing, Power limited |
+| Monitors | 4 | Esports, Productivity, Console |
+| Mechanical keyboards | 4 | Gaming, Spreadsheets, Programming, Travel |
+| NVMe SSDs | 4 | Game library, Video editing, System drive |
+| DDR5 RAM | 4 | Gaming, Virtual machines, Low voltage |
+| Tablets | 4 | Gaming, Illustration, Productivity, Reading |
+| TWS earbuds | 4 | Travel, Workouts, Long listening |
+
+Try selecting all four keyboards and switching between Programming and Spreadsheets. Use Show points to see how dedicated navigation keys and the number pad change the result. Run `npm.cmd run seed` after pulling catalogue changes to insert missing SKUs.
+
+The CPU and GPU profiles compare Intel 14th generation desktops and RTX 50 series reference cards respectively. These hardware scores cannot predict game frame rates or certify compatibility. The tablet profile uses Geekbench 7 snapshots for the listed configurations. See the [scoring guide](context/comparison-engine.md) for profile boundaries.
+
+Budget is also available for every real category. Enter a current INR quote for each selected item. Quotes stay in the browser until you reload or switch categories. The cheapest product earns 60 price points and a product costing twice as much earns 30. The remaining 40 points use the category defaults. The fictional demos use their sample prices.
 
 ## Run locally
 
@@ -19,16 +43,16 @@ Open [the development page](http://127.0.0.1:5173). Stop both processes with Ctr
 
 ## Try the API without Atlas
 
-Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with twelve sample products. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
+Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with 83 catalogue entries. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
 
 | GET path | Response |
 |---|---|
-| /api/categories | Category definitions, units and default weights |
+| /api/categories | Category definitions, units, default weights and presets |
 | /api/products | Array of products sorted by SKU |
 | /api/products?category=headphones&search=vela | Two sample headphones |
 | /api/products/PB-01 | One product with price in paise |
 
-Search matches literal text in names or brands, ignoring case. Supply one nonblank search term of up to 80 characters and an optional category of headphones or power-banks. No matches yield an empty array. Invalid input returns 400, a missing product returns 404 and unavailable MongoDB in normal mode returns 503. Category definitions are available offline.
+Search matches literal text in names or brands, ignoring case. Supply one nonblank search term of up to 80 characters and an optional category from GET /api/categories. No matches yield an empty array. Invalid input returns 400, a missing product returns 404 and unavailable MongoDB in normal mode returns 503. Category definitions are available offline.
 
 ## Connect MongoDB
 
@@ -48,6 +72,24 @@ The API can start without credentials for the initial smoke test. To enable Mong
 
 ## Load the demo catalogue
 
-Set MONGODB_URI in server/.env to a development database dedicated to this project, including the database name raccoon_compare. Run `npm.cmd run seed` from the root. This inserts missing SKUs and preserves existing products. Six wireless headphones and six power banks illustrate different feature tradeoffs. Prices are stored in integer paise. An absent specification means unknown.
+Set MONGODB_URI in server/.env to a development database dedicated to this project, including the database name raccoon_compare. Run `npm.cmd run seed` from the root. This inserts missing SKUs and preserves existing products. Demo prices are stored in integer paise. An absent specification means unknown.
 
 Run `npm.cmd test` for offline tests including category validation and mocked seed operations. The separate `npm.cmd run test:db` integration test downloads a MongoDB executable on first use (about 882 MB on Windows) and requires permission to run it. It uses a temporary database independent of Atlas.
+
+## Compare products
+
+With the API running, try this in PowerShell.
+
+```powershell
+$body = '{"skus":["HP-01","HP-02","HP-03"],"weights":{"pricePaise":70,"batteryHours":30}}'
+$result = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/compare -ContentType application/json -Body $body
+$result.ranking | Format-Table sku,name,score,points
+```
+
+Select two to four different SKUs in one category. Omit both preset and weights for category defaults. Send one preset ID from GET /api/categories or a custom weights object. For example, send `{"skus":["LOGI-SL2","LOGI-G309"],"preset":"gaming"}` to POST /api/compare and try changing gaming to productivity. Real-device Budget runs only in the browser. If you supply weights, omitted criteria receive zero. Values range from 0 to 100 and at least one must be positive. Read the [scoring guide](context/comparison-engine.md) for examples.
+
+## Priority controls
+
+Open Adjust priorities to change feature weights locally or reset defaults. The displayed percentages are normalized. A slider at zero removes that criterion. The app flags a narrow lead below one point. Source data is a snapshot refreshed on page reload. These scores express selected priorities and do not estimate buyer satisfaction.
+
+Run `node benchmark.mjs` to time just the scoring calculation. See [the scoring notes](context/comparison-engine.md) for the curves and [the separate CPU experiment](experiments/cpu/README.md) for prediction metrics.

@@ -11,9 +11,9 @@ it('seeds once, enforces unique SKUs and preserves edits on a second run', async
   const db = await MongoMemoryServer.create()
   try {
     await mongoose.connect(db.getUri('catalogue_test'))
-    expect(await seedProducts()).toBe(12)
+    expect(await seedProducts()).toBe(83)
     for (const category of ['headphones', 'power-banks']) {
-      expect(await Product.countDocuments({ category })).toBe(6)
+      expect(await Product.countDocuments({ category })).toBe(8)
     }
     await expect(Product.create(samples[0])).rejects.toMatchObject({ code: 11000 })
     const app = createApp(() => 'connected')
@@ -23,7 +23,7 @@ it('seeds once, enforces unique SKUs and preserves edits on a second run', async
     const filter = { sku: samples[0].sku }
     await Product.updateOne(filter, { $set: { pricePaise: 12345 } })
     expect(await seedProducts()).toBe(0)
-    expect(await Product.countDocuments()).toBe(12)
+    expect(await Product.countDocuments()).toBe(83)
     expect((await Product.findOne(filter)).pricePaise).toBe(12345)
   } finally {
     await mongoose.disconnect()

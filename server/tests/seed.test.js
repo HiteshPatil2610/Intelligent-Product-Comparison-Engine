@@ -17,7 +17,7 @@ it('requests insert-only upserts keyed by SKU on every run', async () => {
     return { upsertedCount: rows.size - before }
   })
   try {
-    expect(await seedProducts()).toBe(12)
+    expect(await seedProducts()).toBe(83)
     rows.get('HP-01').pricePaise = 100
     expect(await seedProducts()).toBe(0)
     expect(rows.get('HP-01').pricePaise).toBe(100)

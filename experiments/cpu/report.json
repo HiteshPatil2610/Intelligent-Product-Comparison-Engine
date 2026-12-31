@@ -1,0 +1,403 @@
+{
+  "excluded": [
+    "iphone-8",
+    "iphone-8-plus"
+  ],
+  "trainingCount": 28,
+  "holdoutCount": 8,
+  "crossValidation": {
+    "mae": 242.08727743831625,
+    "rmse": 312.0023067108709,
+    "mapePercent": 5.174068244297407,
+    "predictions": [
+      {
+        "id": "iphone-x",
+        "chip": "Apple A11 Bionic",
+        "actual": 1998,
+        "predicted": 2416.3529395374067
+      },
+      {
+        "id": "iphone-xr",
+        "chip": "Apple A12 Bionic",
+        "actual": 2442,
+        "predicted": 2822.945098261868
+      },
+      {
+        "id": "iphone-xs",
+        "chip": "Apple A12 Bionic",
+        "actual": 2667,
+        "predicted": 2822.945098261868
+      },
+      {
+        "id": "iphone-xs-max",
+        "chip": "Apple A12 Bionic",
+        "actual": 2590,
+        "predicted": 2822.945098261868
+      },
+      {
+        "id": "iphone-11",
+        "chip": "Apple A13 Bionic",
+        "actual": 3296,
+        "predicted": 3338.936823375134
+      },
+      {
+        "id": "iphone-11-pro",
+        "chip": "Apple A13 Bionic",
+        "actual": 3264,
+        "predicted": 3338.936823375134
+      },
+      {
+        "id": "iphone-11-pro-max",
+        "chip": "Apple A13 Bionic",
+        "actual": 3432,
+        "predicted": 3338.936823375134
+      },
+      {
+        "id": "iphone-12",
+        "chip": "Apple A14 Bionic",
+        "actual": 4272,
+        "predicted": 4336.283466524503
+      },
+      {
+        "id": "iphone-12-mini",
+        "chip": "Apple A14 Bionic",
+        "actual": 4306,
+        "predicted": 4336.283466524503
+      },
+      {
+        "id": "iphone-12-pro",
+        "chip": "Apple A14 Bionic",
+        "actual": 4509,
+        "predicted": 4336.283466524503
+      },
+      {
+        "id": "iphone-12-pro-max",
+        "chip": "Apple A14 Bionic",
+        "actual": 4722,
+        "predicted": 4336.283466524503
+      },
+      {
+        "id": "iphone-13",
+        "chip": "Apple A15 Bionic",
+        "actual": 4973,
+        "predicted": 5121.12435039279
+      },
+      {
+        "id": "iphone-13-mini",
+        "chip": "Apple A15 Bionic",
+        "actual": 5019,
+        "predicted": 5121.12435039279
+      },
+      {
+        "id": "iphone-13-pro",
+        "chip": "Apple A15 Bionic",
+        "actual": 5473,
+        "predicted": 5121.12435039279
+      },
+      {
+        "id": "iphone-13-pro-max",
+        "chip": "Apple A15 Bionic",
+        "actual": 5483,
+        "predicted": 5121.12435039279
+      },
+      {
+        "id": "iphone-14",
+        "chip": "Apple A15 Bionic",
+        "actual": 5377,
+        "predicted": 5229.133201022579
+      },
+      {
+        "id": "iphone-14-plus",
+        "chip": "Apple A15 Bionic",
+        "actual": 5428,
+        "predicted": 5229.133201022579
+      },
+      {
+        "id": "iphone-14-pro",
+        "chip": "Apple A16 Bionic",
+        "actual": 6414,
+        "predicted": 5860.610259687604
+      },
+      {
+        "id": "iphone-14-pro-max",
+        "chip": "Apple A16 Bionic",
+        "actual": 6382,
+        "predicted": 5860.610259687604
+      },
+      {
+        "id": "iphone-15",
+        "chip": "Apple A16 Bionic",
+        "actual": 5990,
+        "predicted": 6041.460477310988
+      },
+      {
+        "id": "iphone-15-plus",
+        "chip": "Apple A16 Bionic",
+        "actual": 6003,
+        "predicted": 6041.460477310988
+      },
+      {
+        "id": "iphone-15-pro",
+        "chip": "Apple A17 Pro",
+        "actual": 6820,
+        "predicted": 6915.405388354046
+      },
+      {
+        "id": "iphone-15-pro-max",
+        "chip": "Apple A17 Pro",
+        "actual": 6840,
+        "predicted": 6915.405388354046
+      },
+      {
+        "id": "iphone-16",
+        "chip": "Apple A18",
+        "actual": 7620,
+        "predicted": 7984.7852204842775
+      },
+      {
+        "id": "iphone-16-plus",
+        "chip": "Apple A18",
+        "actual": 7598,
+        "predicted": 7984.7852204842775
+      },
+      {
+        "id": "iphone-16-pro",
+        "chip": "Apple A18 Pro",
+        "actual": 7813,
+        "predicted": 7984.7852204842775
+      },
+      {
+        "id": "iphone-16-pro-max",
+        "chip": "Apple A18 Pro",
+        "actual": 7723,
+        "predicted": 7984.7852204842775
+      },
+      {
+        "id": "iphone-16e",
+        "chip": "Apple A18",
+        "actual": 7302,
+        "predicted": 8196.933018727897
+      }
+    ]
+  },
+  "heldOut": {
+    "mae": 709.1812159293572,
+    "rmse": 1066.5314933997695,
+    "mapePercent": 7.773647318286138,
+    "predictions": [
+      {
+        "id": "iphone-17",
+        "chip": "Apple A19",
+        "actual": 8341,
+        "predicted": 8469.750494884702
+      },
+      {
+        "id": "iphone-17-pro",
+        "chip": "Apple A19 Pro",
+        "actual": 8800,
+        "predicted": 8469.750494884702
+      },
+      {
+        "id": "iphone-17-pro-max",
+        "chip": "Apple A19 Pro",
+        "actual": 8808,
+        "predicted": 8469.750494884702
+      },
+      {
+        "id": "iphone-air",
+        "chip": "Apple A19 Pro",
+        "actual": 8462,
+        "predicted": 8469.750494884702
+      },
+      {
+        "id": "iphone-17e",
+        "chip": "Apple A19",
+        "actual": 8028,
+        "predicted": 5361.440302614385
+      },
+      {
+        "id": "iphone-18-pro",
+        "chip": "Apple A20 Pro",
+        "actual": 11222,
+        "predicted": 10360.036656650253
+      },
+      {
+        "id": "iphone-18-pro-max",
+        "chip": "Apple A20 Pro",
+        "actual": 11263,
+        "predicted": 10360.036656650253
+      },
+      {
+        "id": "iphone-duo",
+        "chip": "Apple A20 Pro",
+        "actual": 10797,
+        "predicted": 10360.036656650253
+      }
+    ]
+  },
+  "meanBaseline": {
+    "mae": 4259.553571428572,
+    "rmse": 4450.4589355756225,
+    "mapePercent": 44.019681670549254,
+    "predictions": [
+      {
+        "id": "iphone-17",
+        "chip": "Apple A19",
+        "actual": 8341,
+        "predicted": 5205.571428571428
+      },
+      {
+        "id": "iphone-17-pro",
+        "chip": "Apple A19 Pro",
+        "actual": 8800,
+        "predicted": 5205.571428571428
+      },
+      {
+        "id": "iphone-17-pro-max",
+        "chip": "Apple A19 Pro",
+        "actual": 8808,
+        "predicted": 5205.571428571428
+      },
+      {
+        "id": "iphone-air",
+        "chip": "Apple A19 Pro",
+        "actual": 8462,
+        "predicted": 5205.571428571428
+      },
+      {
+        "id": "iphone-17e",
+        "chip": "Apple A19",
+        "actual": 8028,
+        "predicted": 5205.571428571428
+      },
+      {
+        "id": "iphone-18-pro",
+        "chip": "Apple A20 Pro",
+        "actual": 11222,
+        "predicted": 5205.571428571428
+      },
+      {
+        "id": "iphone-18-pro-max",
+        "chip": "Apple A20 Pro",
+        "actual": 11263,
+        "predicted": 5205.571428571428
+      },
+      {
+        "id": "iphone-duo",
+        "chip": "Apple A20 Pro",
+        "actual": 10797,
+        "predicted": 5205.571428571428
+      }
+    ]
+  },
+  "recentBaseline": {
+    "mae": 1853.9250000000002,
+    "rmse": 2258.27943687224,
+    "mapePercent": 18.149735391097217,
+    "predictions": [
+      {
+        "id": "iphone-17",
+        "chip": "Apple A19",
+        "actual": 8341,
+        "predicted": 7611.2
+      },
+      {
+        "id": "iphone-17-pro",
+        "chip": "Apple A19 Pro",
+        "actual": 8800,
+        "predicted": 7611.2
+      },
+      {
+        "id": "iphone-17-pro-max",
+        "chip": "Apple A19 Pro",
+        "actual": 8808,
+        "predicted": 7611.2
+      },
+      {
+        "id": "iphone-air",
+        "chip": "Apple A19 Pro",
+        "actual": 8462,
+        "predicted": 7611.2
+      },
+      {
+        "id": "iphone-17e",
+        "chip": "Apple A19",
+        "actual": 8028,
+        "predicted": 7611.2
+      },
+      {
+        "id": "iphone-18-pro",
+        "chip": "Apple A20 Pro",
+        "actual": 11222,
+        "predicted": 7611.2
+      },
+      {
+        "id": "iphone-18-pro-max",
+        "chip": "Apple A20 Pro",
+        "actual": 11263,
+        "predicted": 7611.2
+      },
+      {
+        "id": "iphone-duo",
+        "chip": "Apple A20 Pro",
+        "actual": 10797,
+        "predicted": 7611.2
+      }
+    ]
+  },
+  "yearBaseline": {
+    "mae": 1123.8041792478152,
+    "rmse": 1390.4318934344228,
+    "mapePercent": 11.039117119349712,
+    "predictions": [
+      {
+        "id": "iphone-17",
+        "chip": "Apple A19",
+        "actual": 8341,
+        "predicted": 8185.8031841889315
+      },
+      {
+        "id": "iphone-17-pro",
+        "chip": "Apple A19 Pro",
+        "actual": 8800,
+        "predicted": 8185.8031841889315
+      },
+      {
+        "id": "iphone-17-pro-max",
+        "chip": "Apple A19 Pro",
+        "actual": 8808,
+        "predicted": 8185.8031841889315
+      },
+      {
+        "id": "iphone-air",
+        "chip": "Apple A19 Pro",
+        "actual": 8462,
+        "predicted": 8185.8031841889315
+      },
+      {
+        "id": "iphone-17e",
+        "chip": "Apple A19",
+        "actual": 8028,
+        "predicted": 8965.676914630876
+      },
+      {
+        "id": "iphone-18-pro",
+        "chip": "Apple A20 Pro",
+        "actual": 11222,
+        "predicted": 8965.676914630876
+      },
+      {
+        "id": "iphone-18-pro-max",
+        "chip": "Apple A20 Pro",
+        "actual": 11263,
+        "predicted": 8965.676914630876
+      },
+      {
+        "id": "iphone-duo",
+        "chip": "Apple A20 Pro",
+        "actual": 10797,
+        "predicted": 8965.676914630876
+      }
+    ]
+  }
+}

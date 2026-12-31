@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowLeftRight, Database, RefreshCw, Server } from 'lucide-react'
 import './index.css'
+import Comparison from './Comparison.jsx'
 
 function App() {
   const [health, setHealth] = useState(null)
@@ -53,4 +54,4 @@ function Status({ icon: Icon, label, value }) {
   )
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(location.pathname === '/status' ? <App /> : <Comparison />)

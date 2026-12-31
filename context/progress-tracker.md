@@ -2,26 +2,46 @@
 
 ## Current handoff
 
-Phase 3 catalogue routes are implemented and verified in demo mode. MongoDB seeding and queries still need live verification.
+Phase 3 catalogue routes are verified in demo mode and against Atlas. The comparison page is live locally. Three phone records were inserted into Atlas. All 50 rows, 32 differing rows, and the points toggle were verified in the browser.
 
 | Area | Last recorded evidence |
 |---|---|
 | Phase 1 | Frontend build, health endpoint and Vite proxy passed |
 | Phase 2 | 12 fictional products, category metadata, validation and seed command implemented |
 | Phase 3 | Demo HTTP checks passed for combined search and category filtering and SKU lookup. Frontend build passed. |
-| Offline tests | 30 passed across four files |
+| Phase 4 | Atlas-backed comparison passed with three priority settings through Vite. Frontend build passed. |
+| Offline tests | 60 passed across eight files |
 | Database integration | Windows Application Control blocked the temporary MongoDB executable |
-| Atlas | Connection and sample insertion not yet verified |
+| Atlas | Ping succeeded. Seed inserted 12 then 0, six per category. Unique SKU index confirmed. Health, categories, listing, filtered search and SKU lookup returned HTTP 200 against Atlas. |
 | Assessment | Code0 activity evidence, final screenshots and submission pending |
 
 ## Next steps
 
-1. Confirm a development database is configured locally. Verify GET /api/health reports connected without printing the URI.
-2. Run the seed on a dedicated demo database. A fresh catalogue should insert 12, then 0 on a second run. Verify six products per category.
-3. Check the MongoDB-backed endpoints against the [demo examples](../README.md).
-4. Implement and test the [ranking algorithm](comparison-engine.md), then the comparison UI and saved snapshots.
-5. Complete workflow tests, documentation and submission evidence.
+1. Add discovery, custom weight controls and saved snapshots.
+2. Complete workflow tests, documentation and submission evidence.
 
 ## Verification notes
 
 The isolated database test downloads a MongoDB executable on first use. The earlier Windows download was about 882 MB. Run it only in an environment that permits that executable. The offline test suite does not require it.
+
+## CPU prediction experiment
+
+[Local training and evaluation](../experiments/cpu/README.md) covers 38 sourced iPhones, with 28 training devices, 8 held out and 2 excluded. All three model checks passed. The hardware score still uses measured values. Benchmark version ambiguity and the small holdout limit this experiment. No buyer preference model has been trained.
+
+## Electronics catalogue
+
+The real-device profiles are phones, audio (headphones), smartwatches, laptops, mice and controllers. The original headphones and power-banks keys retain fictional data for existing examples. The ten additional devices were inserted into Atlas and all five pairs returned rankings. Total 25 products including demos. The UI is built from category metadata. Use server/src/catalogue/hardware.js to add rows or models. Each row follows the model order.
+
+All live rankings use explicit weights. Two models per new category are enough for an example comparison, insufficient to fit a predictive model. The iPhone experiment remains separate. Future training should use independent measurements such as controller input latency or tested battery runtime and hold out product families.
+
+## Scoring update
+
+74 server tests and 3 CPU experiment tests passed. The browser uses shared/rank.mjs and recalculates immediately without an additional database call. Verified the headphone winner changes when LDAC is emphasized and returns on reset. CPU-only median on the development machine fell from 4.47 to 0.85 microseconds per ranking. The alternative CPU regression performed worse on newer chips and was kept out of production.
+
+## Expanded catalogue and usage presets
+
+Atlas now holds 35 real devices across seven categories and 16 fictional examples. The insert-only seed added 26 SKUs. Existing records retain prior values, including missing optional details. See README for the model counts and presets. The API exposes 22 named presets across nine profiles. Browser-only Budget uses local quotes for the seven real profiles. The weights are editorial. Offline tests include a mouse ranking reversal and incomplete price inputs.
+
+## PC hardware, tablets and earbuds
+
+Added 32 sourced records in eight categories, bringing the catalogue to 67 real products and 16 fictional examples. Atlas received all 32 new SKUs. The 15 real categories support Budget and custom weights. There are 49 named API presets across the 17 categories including demos. Source links are stored with each product. Review manufacturer test conditions and benchmark versions before adding new hardware families.
