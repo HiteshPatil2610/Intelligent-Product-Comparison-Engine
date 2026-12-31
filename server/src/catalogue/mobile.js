@@ -1,7 +1,7 @@
 export const mobileProfiles = {
   tablets: {
     label: 'Tablets',
-    description: 'Wi-Fi iPads with 256 GB storage. Geekbench 7 scores are snapshots. The M4 configuration uses the nine-core CPU. The display and Pencil features describe capabilities, not drawing quality.',
+    description: 'Wi-Fi iPads. Models without a storage suffix have 256 GB. Geekbench 7 scores are snapshots. The M4 configuration uses the nine-core CPU. The display and Pencil features describe capabilities, not drawing quality.',
     models: [
       ['TAB-AIR-M2', 'Apple', 'iPad Air 11″ · M2', 'https://support.apple.com/en-us/119894'],
       ['TAB-PRO-M4', 'Apple', 'iPad Pro 11″ · M4', 'https://support.apple.com/en-ie/119892'],

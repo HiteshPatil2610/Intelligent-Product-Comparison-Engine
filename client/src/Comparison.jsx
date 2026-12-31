@@ -1,3 +1,4 @@
+import { comparisonProfile } from '../../shared/profile.mjs'
 import { budgetView } from '../../shared/budget.mjs'
 import { rankProducts } from '../../shared/rank.mjs'
 import { useState, useEffect } from 'react'
@@ -70,7 +71,7 @@ export default function Comparison() {
 function format(value, key, unit) {
   if (value == null) return '—'
   if (typeof value === 'boolean') return value ? 'Yes' : 'No'
-  if (key === 'year') return String(value)
+  if (key === 'year' || key === 'released') return String(value)
   if (key === 'pricePaise') return (value / 100).toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
   return [typeof value === 'number' ? value.toLocaleString('en-IN') : value, unit].filter(Boolean).join(' ')
 }
@@ -79,24 +80,27 @@ function initialSelection(items, category) {
   const selected = items.slice(0, 3)
   // Avoid opening a sheet of three nearly identical models from one brand.
   if (category.fixedBands && selected.length === 3 && selected.every(p => p.brand === selected[0].brand)) {
-    const alternative = items.find(p => p.brand !== selected[0].brand)
+    const alternative = items.find(p => !p.specs.dataSource && p.brand !== selected[0].brand)
     if (alternative) selected[2] = alternative
   }
   return selected.map(item => item.sku)
 }
 
-function Sheet({ items, rules: category }) {
-  const [selected, setSelected] = useState(() => initialSelection(items, category))
+function Sheet({ items, rules: base }) {
+  const [selected, setSelected] = useState(() => initialSelection(items, base))
   const [query, setQuery] = useState('')
   const term = query.trim().toLowerCase()
   const matches = items.filter(p => [p.brand, p.name, p.sku].join(' ').toLowerCase().includes(term))
-  const visible = term ? items.filter(p => selected.includes(p.sku) || matches.includes(p)) : items
+  const [limit, setLimit] = useState(12)
+  const chosen = items.filter(item => selected.includes(item.sku))
+  const category = comparisonProfile(base, chosen)
+  const remaining = matches.filter(item => !selected.includes(item.sku))
+  const visible = [...chosen, ...remaining.slice(0, limit)]
   const [diff, setDiff] = useState(false)
   const [points, setPoints] = useState(false)
   const [mode, setMode] = useState('default')
   const [quotes, setQuotes] = useState({})
   const budget = category.fixedBands && mode === 'budget'
-  const chosen = items.filter(item => selected.includes(item.sku))
   const { products, rules } = budget ? budgetView(chosen, category, quotes) : { products: chosen, rules: category }
   const preset = category.presets.find(item => item.id === mode)
   const options = Object.entries({ ...rules.common, ...rules.specs }).filter(([, rule]) => rule.direction)
@@ -109,7 +113,10 @@ function Sheet({ items, rules: category }) {
   }
 
   function toggle(sku) {
-    setSelected(selected.includes(sku) ? selected.filter(id => id !== sku) : [...selected, sku])
+    const next = selected.includes(sku) ? selected.filter(id => id !== sku) : [...selected, sku]
+    const profile = comparisonProfile(base, items.filter(item => next.includes(item.sku)))
+    if (category.limited !== profile.limited) choose('default')
+    setSelected(next)
   }
 
   function adjust(key, value) {
@@ -147,14 +154,16 @@ function Sheet({ items, rules: category }) {
     </p>}
     {items.length > 8 && <label className="model-filter">
       <input type="search" aria-label="Search models" placeholder="Search brand, model or SKU"
-        value={query} onChange={event => setQuery(event.target.value)} />
-      <span>{matches.length} of {items.length} models · {selected.length} selected</span>
+        value={query} onChange={event => { setQuery(event.target.value); setLimit(12) }} />
+      <span>{matches.length} of {items.length} entries · {selected.length} selected</span>
     </label>}
     <div className="picker">{visible.map(item => {
       const on = selected.includes(item.sku)
       return <button key={item.sku} aria-pressed={on} disabled={on ? selected.length <= 2 : selected.length >= 4}
         onClick={() => toggle(item.sku)}>{on && <Check size={15} />}{item.name}</button>
-    })}</div>
+    })}
+      {remaining.length > limit && <button onClick={() => setLimit(limit + 24)}>Show more ({remaining.length - limit} left)</button>}
+    </div>
     <section className="usage" aria-label="Usage presets">
       <div className="picker">
         <strong>Compare for</strong>
@@ -234,7 +243,7 @@ function Sheet({ items, rules: category }) {
           })}
         </tbody>)}
         {rules.fixedBands && <tfoot><tr><th scope="row">Data sources</th>{products.map(p =>
-          <td key={p.sku}><a href={p.specs.manufacturerUrl}>{p.brand} specs</a>
+          <td key={p.sku}><a href={p.specs.manufacturerUrl}>{p.specs.dataSource ?? (p.brand + ' specs')}</a>
             {p.specs.benchmarkUrl && <> · <a href={p.specs.benchmarkUrl}>Geekbench</a></>}
           </td>
         )}</tr></tfoot>}

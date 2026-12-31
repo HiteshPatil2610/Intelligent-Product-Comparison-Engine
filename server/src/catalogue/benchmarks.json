@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-31T05:39:53.454Z",
+  "retrieved": "2026-12-31T06:00:10.791Z",
   "charts": {
     "mark": "https://www.cpubenchmark.net/high_end_cpus.html",
     "single": "https://www.cpubenchmark.net/singleThread.html",
@@ -632,6 +632,35 @@
       "scores": {
         "raster": 45.4,
         "rayFps": 9.3
+      }
+    },
+    "RYZEN-7600X3D": {
+      "name": "Ryzen 5 7600X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 25846,
+        "singleThread": 3605
+      }
+    },
+    "RTX-4060TI-8GB": {
+      "name": "GeForce RTX 4060 Ti · 8 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 8,
+      "scores": {
+        "raster": 58.9,
+        "rayFps": 25.7
+      }
+    },
+    "RTX-4060TI-16GB": {
+      "name": "GeForce RTX 4060 Ti · 16 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 60.5,
+        "rayFps": 32.7
       }
     }
   }

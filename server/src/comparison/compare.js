@@ -1,3 +1,4 @@
+import { comparisonProfile } from '../../../shared/profile.mjs'
 import { z } from 'zod'
 import { categories } from '../catalogue/categories.js'
 import { rankProducts } from './rank.js'
@@ -29,7 +30,7 @@ export function compareHandler(catalogue, available) {
       return res.status(400).json({ error: 'Choose products from one category.' })
     }
 
-    const rules = categories[category]
+    const rules = comparisonProfile(categories[category], products)
     const preset = rules.presets.find(item => item.id === parsed.data.preset)
     if (parsed.data.preset && (!preset || weights !== undefined)) {
       return res.status(400).json({ error: 'Choose one category preset or custom weights.' })
@@ -47,6 +48,7 @@ export function compareHandler(catalogue, available) {
 
     res.json({
       category,
+      scope: rules.limited ? rules.description : undefined,
       benchmarks: rules.sources ? { retrieved: rules.retrieved, sources: rules.sources } : undefined,
       ...rankProducts(products, rules, preset?.weights ?? weights)
     })

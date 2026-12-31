@@ -34,3 +34,20 @@ export const categories = {
 for (const [key, category] of Object.entries(categories)) {
   category.presets = presets[key]
 }
+
+const field = (label, type = 'string') => ({ label, type, group: 'Catalogue details' })
+const sound = {
+  mic: field('Microphone'), multipoint: field('Multipoint', 'boolean'),
+  driverType: field('Driver type'), released: field('Release year', 'number'),
+  ingress: field('Ingress protection'), codecs: field('Codecs')
+}
+for (const id of ['ram', 'monitors', 'audio', 'earbuds']) {
+  const category = categories[id]
+  const specs = {
+    ...(['audio', 'earbuds'].includes(id) ? sound : {}),
+    ...category.specs, dataSource: field('Catalogue source')
+  }
+  if (id === 'audio') specs.playback = { ...field('Advertised playback', 'number'), unit: 'h' }
+  if (id === 'ram') specs.timings = { ...specs.timings, label: 'CL or CL–tRCD–tRP' }
+  categories[id] = { ...category, specs, summary: id }
+}

@@ -1,3 +1,4 @@
+import { parentOf, templateFor } from './templates.js'
 import dictionary from './dictionary-v1.json' with { type: 'json' }
 
 // V1 identifiers are permanent. Never sort or regenerate a deployed dictionary.
@@ -33,9 +34,13 @@ function decode(value) {
   return term + value.slice(tag[0].length)
 }
 
-export function pack(specs) {
+export function pack(specs, sku) {
   const result = { _v: 1 }
+  const id = parentOf(sku)
+  const base = id && templateFor(id).specs
+  if (base && Object.keys(base).every(key => specs[key] !== undefined)) result._1 = id
   for (const [key, value] of Object.entries(specs)) {
+    if (result._1 && base[key] === value) continue
     if (value !== undefined) result[keys.get(key) ?? '_' + key] = encode(value)
   }
   return result
@@ -46,10 +51,10 @@ export function unpack(specs) {
   if (specs._v !== 1) throw Error('Unsupported specification dictionary')
   const result = {}
   for (const [id, value] of Object.entries(specs)) {
-    if (id === '_v') continue
+    if (id === '_v' || id === '_1') continue
     const name = names.get(id) ?? (id.startsWith('_') && id.slice(1))
     if (!name || name === '__proto__' || Object.hasOwn(result, name)) throw Error('Invalid catalogue key')
     result[name] = decode(value)
   }
-  return result
+  return Object.hasOwn(specs, '_1') ? { ...templateFor(specs._1).specs, ...result } : result
 }

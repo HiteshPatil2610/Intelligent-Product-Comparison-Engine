@@ -1,3 +1,4 @@
+import templates from './templates-v1.json' with { type: 'json' }
 import mongoose from 'mongoose'
 import { parseArgs, isDeepStrictEqual } from 'node:util'
 import { Product } from './product.js'
@@ -14,14 +15,17 @@ async function run() {
   // Keep one recovery copy alongside the data. Readers use the bundled copy.
   const versions = mongoose.connection.collection('specDictionaries')
   if (values.apply) {
+    await versions.updateOne({ _id: 'templates-v1' }, { $setOnInsert: { templates } }, { upsert: true })
     await versions.updateOne({ _id: 'v1' }, { $setOnInsert: { dictionary } }, { upsert: true })
   }
   const archive = await versions.findOne({ _id: 'v1' })
   if (archive && !isDeepStrictEqual(archive.dictionary, dictionary)) throw Error('Dictionary mismatch')
+  const bases = await versions.findOne({ _id: 'templates-v1' })
+  if (bases && !isDeepStrictEqual(bases.templates, templates)) throw Error('Template mismatch')
   const cursor = Product.collection.find({})
   for await (const row of cursor) {
     const specs = unpack(row.specs)
-    const packed = pack(specs)
+    const packed = pack(specs, row.sku)
     if (!isDeepStrictEqual(unpack(packed), specs)) throw Error('Round trip failed for ' + row.sku)
     plain += size({ ...row, specs })
     compact += size({ ...row, specs: packed })
@@ -38,7 +42,7 @@ async function run() {
     updated += result.modifiedCount
   }
   console.log({ records, pending, updated, plainBson: plain, compactBson: compact,
-    savedBytes: plain - compact, dictionaryBson: size({ _id: "v1", dictionary }) })
+    savedBytes: plain - compact, templateBson: size({ templates }), dictionaryBson: size({ _id: "v1", dictionary }) })
 }
 
 try {

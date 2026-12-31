@@ -28,6 +28,9 @@ export function benchmarkFields(category) {
 // Overlay the same reviewed batch on demo and Atlas reads. Never mix stored
 // measurements from an earlier suite or substitute a similar model name.
 export function withMeasurements(product) {
+  if (product?.category === 'audio' && product.specs.musicOff) {
+    return { ...product, specs: { ...product.specs, playback: product.specs.musicOff } }
+  }
   if (!product || !Object.hasOwn(measurements, product.category)) return product
   const { category, sku, name, brand } = product
   const row = snapshot.rows[sku]

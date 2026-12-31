@@ -110,9 +110,9 @@ const profiles = {
         performance: ['Performance cores', '', [4, 8], [30, 0, 12]],
         efficiency: ['Efficiency cores', '', [6, 4]],
         gpu: ['GPU cores', '', [8, 16], [20, 0, 24]],
-        memory: ['Unified memory', 'GB', [16, 24], [15, 0, 32, 'higher', 16]],
+        memory: ['Unified memory', 'GB', [16, 24], [15, 0, 48, 'higher', 16]],
         bandwidth: ['Memory bandwidth', 'GB/s', [120, 273], [10, 0, 350]],
-        storage: ['SSD', 'GB', [256, 512], [5, 0, 1024, 'higher', 512]]
+        storage: ['SSD', 'GB', [256, 512], [5, 0, 2048, 'higher', 512]]
       },
       'Display & audio': {
         size: ['Screen diagonal', 'in', [13.6, 14.2]],

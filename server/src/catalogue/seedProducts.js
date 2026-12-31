@@ -7,7 +7,7 @@ function storedProduct(product) {
   const specs = { ...product.specs }
   // CPU and GPU benchmarks are overlaid at read time from the reviewed snapshot.
   for (const field of Object.keys(measurements[product.category] ?? {})) delete specs[field]
-  return { ...product, specs: pack(specs) }
+  return { ...product, specs: pack(specs, product.sku) }
 }
 
 export function seedProducts() {

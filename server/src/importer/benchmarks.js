@@ -47,9 +47,9 @@ export function gpuResults(html, workload, names) {
 
 export function chartName(product) {
   if (product.category === 'cpus') return product.brand + ' ' + product.name
-  // Only the two dual-capacity models have a VRAM suffix in the chart.
+  // Only dual-capacity models have a VRAM suffix in the chart.
   const model = product.name.split(' · ')[0]
-  return ['GeForce RTX 5060 Ti', 'Radeon RX 9060 XT'].includes(model)
+  return ['GeForce RTX 4060 Ti', 'GeForce RTX 5060 Ti', 'Radeon RX 9060 XT'].includes(model)
     ? model + ' ' + product.specs.vram + 'GB' : model
 }
 

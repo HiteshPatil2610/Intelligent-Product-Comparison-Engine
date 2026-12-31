@@ -59,3 +59,7 @@ Added six Ryzen 9000 CPUs and four RX 9000 configurations via the AMD importer. 
 149 Atlas records (133 real configurations and 16 demos). Added 26 CPUs, 13 GPUs and seven SSD configurations. A single batch matched 67 desktop processors and graphics cards. Default processor and graphics scores now use frozen best-observed references. See comparison-engine.md. The browser requests one category at a time.
 
 The local database uses the v1 dictionary. The old server cannot decode compact records. The migration verified 149 identical API results. Logical BSON totals were 72,285 bytes in plain form and 51,069 bytes packed plus a 6,152-byte recovery dictionary. AMD returned HTTP 403 during repeated live reads. The bundled snapshot is available offline.
+
+## Catalogue expansion
+
+1,126 Atlas records across 15 hardware categories and two demos. The 977 additions inherit shared specifications. See the README for dataset licenses, partial scorecards and versioned template storage. Desktop benchmark coverage is now 43 processors and 27 graphics cards.

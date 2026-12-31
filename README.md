@@ -4,31 +4,39 @@
 
 ## Comparison API
 
-The catalogue contains 133 real products across 15 categories. Each comparison links to the manufacturer, and phones and tablets include Geekbench snapshots. Two separate demo categories contain 16 fictional accessories. Use Differences only and Show points to inspect the results. Connection diagnostics live at /status.
+The catalogue contains 1,110 hardware entries across 15 categories, including model families and selectable configurations. Each comparison links to a manufacturer or dataset, and phones and tablets include Geekbench snapshots. Two separate demo categories contain 16 fictional accessories. Use Differences only and Show points to inspect the results. Connection diagnostics live at /status.
 
-| Category | Models | Usage presets |
+| Category | Entries | Usage presets |
 | --- | ---: | --- |
-| Smartphones | 6 | Gaming, Photography, Travel, Productivity |
-| Headphones | 5 | Travel, Work calls, Music |
-| Smartwatches | 5 | Outdoors, Daily wear |
-| Laptops | 5 | Productivity, Gaming, Travel |
-| Gaming mice | 5 | Competitive gaming, Productivity |
-| Game controllers | 5 | Competitive, Couch gaming |
-| Power banks | 4 | Travel, Fast charging |
-| Processors | 42 | Gaming proxy, Parallel work, Single thread |
-| Graphics cards | 25 | Raster gaming, Ray tracing, Local AI memory, Editing memory, Power limited |
-| Monitors | 4 | Esports, Productivity, Console |
-| Mechanical keyboards | 4 | Gaming, Spreadsheets, Programming, Travel |
-| NVMe SSDs | 11 | Game library, Video editing, System drive |
-| DDR5 RAM | 4 | Gaming, Virtual machines, Low voltage |
-| Tablets | 4 | Gaming, Illustration, Productivity, Reading |
-| TWS earbuds | 4 | Travel, Workouts, Long listening |
+| Smartphones | 25 | Gaming, Photography, Travel, Productivity |
+| Headphones | 113 | Travel, Work calls, Music |
+| Smartwatches | 8 | Outdoors, Daily wear |
+| Laptops | 27 | Productivity, Gaming, Travel |
+| Gaming mice | 6 | Competitive gaming, Productivity |
+| Game controllers | 6 | Competitive, Couch gaming |
+| Power banks | 5 | Travel, Fast charging |
+| Processors | 43 | Gaming proxy, Parallel work, Single thread |
+| Graphics cards | 27 | Raster gaming, Ray tracing, Local AI memory, Editing memory, Power limited |
+| Monitors | 344 | Esports, Productivity, Console |
+| Mechanical keyboards | 5 | Gaming, Spreadsheets, Programming, Travel |
+| NVMe SSDs | 12 | Game library, Video editing, System drive |
+| DDR5 RAM | 404 | Gaming, Virtual machines, Low voltage |
+| Tablets | 12 | Gaming, Illustration, Productivity, Reading |
+| TWS earbuds | 73 | Travel, Workouts, Long listening |
 
-Try selecting all four keyboards and switching between Programming and Spreadsheets. Use Show points to see how dedicated navigation keys and the number pad change the result. Run `npm.cmd run seed` after pulling catalogue changes to insert missing SKUs.
+Try selecting K2 Pro, K4 Pro, K6 Pro and K8 Pro and switching between Programming and Spreadsheets. Use Show points to see how dedicated navigation keys and the number pad change the result. Run `npm.cmd run seed` after pulling catalogue changes to insert missing SKUs.
 
 Compare Intel Core 13th and 14th generation with AMD Ryzen 7000–9000, or NVIDIA RTX 40/50 with AMD Radeon RX 7000/9000. Select the RX 9070 and RTX 5070 and switch between Raster gaming and Ray tracing to see how the workload changes the lead. The tablet profile uses Geekbench 7 snapshots for the listed configurations. See the [scoring guide](context/comparison-engine.md) for profile boundaries.
 
 Budget is also available for every real category. Enter a current INR quote for each selected item. Quotes stay in the browser until you reload or switch categories. The cheapest product earns 60 price points and a product costing twice as much earns 30. The remaining 40 points use the category defaults. The fictional demos use their sample prices.
+
+### Data coverage and attribution
+
+The presets above describe full records. Selecting any of the 917 partial records switches the whole comparison to a smaller scorecard. The API returns a scope message. The browser resets weights when switching profiles. Scores from different profiles are not interchangeable.
+
+- [PC Part Dataset](https://github.com/docyx/pc-part-dataset/tree/c52a04ca9465c83997ed335f7767b09a2005dd26/data/json) by Doc Oliver supplies 400 DDR5 kits and 340 monitors under the [MIT license](server/src/catalogue/docyx-license.txt). Kit identity uses product line, module layout, rate and CAS latency. Colour and prices are omitted. The RAM profile uses capacity, speed and calculated CAS delay. Displays use resolution and refresh rate.
+- Data from [Ondo](https://ondogear.com), [auriculares dataset](https://github.com/ondogear/auriculares-dataset/tree/d3cff1f29c021ac61f2de77e46e19895eef3e3b7), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 177 Bluetooth entries are filtered, regrouped, renamed and converted to compact rows. Audio scores use advertised playback and ANC support. Test conditions vary. These data have not been independently lab tested.
+- Phone and tablet capacities are informational. Otherwise identical storage variants can tie. CPU and GPU scores require exact matches to the benchmark snapshot.
 
 ## Run locally
 
@@ -43,7 +51,7 @@ Open [the development page](http://127.0.0.1:5173). Stop both processes with Ctr
 
 ## Try the API without Atlas
 
-Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with 149 catalogue entries. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
+Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with 1,126 catalogue entries. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
 
 | GET path | Response |
 |---|---|
@@ -109,7 +117,7 @@ npm.cmd run import -- --file preview.json
 npm.cmd run import -- --file preview.json --apply
 ```
 
-The save option requires a new filename. Check specifications before using `--apply`. A file is an array of 1–1,000 products like [the checked-in snapshot](server/src/catalogue/imported.json). Each item needs sku, category, brand, name and specs. All 15 real categories accept JSON files. Use the exact field keys and units from `GET /api/categories`, including all scored fields and source URLs. SKUs are trimmed and uppercased. Missing required values, duplicate identifiers in one file, unknown fields and invalid types stop validation before any database writes.
+The save option requires a new filename. Check specifications before using `--apply`. A file is an array of 1–5,000 products like [the checked-in snapshot](server/src/catalogue/imported.json). Each item needs sku, category, brand, name and specs. All 15 real categories accept JSON files. Use the exact field keys and units from `GET /api/categories`, including all scored fields and source URLs. SKUs are trimmed and uppercased. Missing required values, duplicate identifiers in one file, unknown fields and invalid types stop validation before any database writes.
 
 Existing records stay unchanged even when the source changes. A database failure can leave a partial batch, so rerun after fixing the cause. The checked-in snapshot is included in demo and seed mode. Other imports affect only the configured database. Refresh the browser after an import. The live parsers rely on vendor table layouts and may need maintenance when those pages change.
 
@@ -129,6 +137,12 @@ Default CPU scores blend 60% [PassMark CPU Mark](https://www.cpubenchmark.net/hi
 
 For CPU and GPU imports, add a matching manufacturer record to the catalogue snapshot and refresh the benchmark file first. Validation rejects unknown benchmark identities and conflicting results. The CPU Compact PC preset has been retired because vendor power limits are defined differently. Use `single` for single-thread performance or `rendering` for the general CPU Mark proxy. GPU `gaming` selects ray tracing and `raster` selects raster performance. Vendor-specific scoring keys such as `cuda` are now display-only.
 
+## Specification templates and variants
+
+[Templates](server/src/catalogue/templates-v1.json) define common fields. An optional parent supplies inherited specifications within a category. [Variant groups](server/src/catalogue/variants.json) declare a template and ordered columns. Each row starts with SKU, brand and display name, followed by those columns in order. Null omits an override. Explicit false and zero remain values. Only list configurations supported by a source.
+
+For example, ZPH-16P-512 inherits the iPhone 16 Pro specifications and sets storage to 512 GB. A saved record contains the dictionary version, template ID (`_1`) and differences. Templates are frozen snapshots. Editing one product does not change another. A removed inherited field triggers full storage for that record. Keep the template file with backups. Never change a published template in place. Introduce new IDs and a new archive version for changed bases.
+
 ## Compact storage and catalogue updates
 
 The browser loads products one category at a time and caches visited categories until reload. Use the model search above larger lists. A result shows the largest point gain and trade-off between first and second place.
@@ -141,6 +155,6 @@ npm.cmd run storage -- --apply
 npm.cmd run storage -- --expand --apply
 ```
 
-The first command previews BSON sizes. The second converts raw records, checks each round trip and archives the dictionary in specDictionaries. The third reverses compression. Expand records before using an older server without dictionary support. The migration only replaces specs when the previous value still matches. A failed run can be repeated. Reported sizes exclude indexes, allocator overhead and physical storage compression.
+The first command previews BSON sizes. The second converts raw records, checks each round trip and archives the dictionary and templates in specDictionaries. The third reverses compression. Expand records before using an older server without dictionary support. The migration only replaces specs when the previous value still matches. A failed run can be repeated. Reported sizes exclude indexes, allocator overhead and physical storage compression.
 
 Vendor sites can refuse automated requests or change their layout. For offline imports use `npm.cmd run seed` for the entire bundled catalogue or `npm.cmd run import -- --file server/src/catalogue/amd.json --apply` for the AMD subset. CPU and GPU benchmark updates remain separate from hardware specifications.

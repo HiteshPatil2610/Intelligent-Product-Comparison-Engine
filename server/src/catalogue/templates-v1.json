@@ -1,0 +1,827 @@
+{
+  "ram": {
+    "category": "ram",
+    "specs": {
+      "format": "DDR5",
+      "manufacturerUrl": "https://github.com/docyx/pc-part-dataset/blob/c52a04ca9465c83997ed335f7767b09a2005dd26/data/json/memory.json",
+      "dataSource": "Doc Oliver · PC Part Dataset"
+    }
+  },
+  "monitors": {
+    "category": "monitors",
+    "specs": {
+      "manufacturerUrl": "https://github.com/docyx/pc-part-dataset/blob/c52a04ca9465c83997ed335f7767b09a2005dd26/data/json/monitor.json",
+      "dataSource": "Doc Oliver · PC Part Dataset"
+    }
+  },
+  "kit-2-16": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 32,
+      "layout": "2 × 16 GB"
+    }
+  },
+  "kit-2-32": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 64,
+      "layout": "2 × 32 GB"
+    }
+  },
+  "kit-2-8": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 16,
+      "layout": "2 × 8 GB"
+    }
+  },
+  "kit-1-16": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 16,
+      "layout": "1 × 16 GB"
+    }
+  },
+  "kit-2-24": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 48,
+      "layout": "2 × 24 GB"
+    }
+  },
+  "kit-4-16": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 64,
+      "layout": "4 × 16 GB"
+    }
+  },
+  "kit-1-64": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 64,
+      "layout": "1 × 64 GB"
+    }
+  },
+  "kit-1-8": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 8,
+      "layout": "1 × 8 GB"
+    }
+  },
+  "kit-1-32": {
+    "category": "ram",
+    "parent": "ram",
+    "specs": {
+      "capacity": 32,
+      "layout": "1 × 32 GB"
+    }
+  },
+  "screen-1920-1080": {
+    "category": "monitors",
+    "parent": "monitors",
+    "specs": {
+      "resolution": "1920 × 1080",
+      "pixels": 2.074
+    }
+  },
+  "screen-2560-1440": {
+    "category": "monitors",
+    "parent": "monitors",
+    "specs": {
+      "resolution": "2560 × 1440",
+      "pixels": 3.686
+    }
+  },
+  "screen-3840-2160": {
+    "category": "monitors",
+    "parent": "monitors",
+    "specs": {
+      "resolution": "3840 × 2160",
+      "pixels": 8.294
+    }
+  },
+  "screen-3440-1440": {
+    "category": "monitors",
+    "parent": "monitors",
+    "specs": {
+      "resolution": "3440 × 1440",
+      "pixels": 4.954
+    }
+  },
+  "screen-1980-1080": {
+    "category": "monitors",
+    "parent": "monitors",
+    "specs": {
+      "resolution": "1980 × 1080",
+      "pixels": 2.138
+    }
+  },
+  "screen-1920-1200": {
+    "category": "monitors",
+    "parent": "monitors",
+    "specs": {
+      "resolution": "1920 × 1200",
+      "pixels": 2.304
+    }
+  },
+  "earbuds": {
+    "category": "earbuds",
+    "specs": {
+      "dataSource": "Ondo · CC BY 4.0"
+    }
+  },
+  "audio": {
+    "category": "audio",
+    "specs": {
+      "dataSource": "Ondo · CC BY 4.0"
+    }
+  },
+  "fit-over-ear": {
+    "category": "audio",
+    "parent": "audio",
+    "specs": {
+      "fit": "over-ear"
+    }
+  },
+  "fit-earbuds": {
+    "category": "earbuds",
+    "parent": "earbuds",
+    "specs": {
+      "fit": "earbuds"
+    }
+  },
+  "fit-on-ear": {
+    "category": "audio",
+    "parent": "audio",
+    "specs": {
+      "fit": "on-ear"
+    }
+  },
+  "PH-15": {
+    "category": "phones",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/111831",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/iphone-15",
+      "chip": "A16 Bionic",
+      "multiCore": 5990,
+      "singleCore": 2259,
+      "metal": 18336,
+      "cpu": "2P + 4E",
+      "gpu": 5,
+      "neural": 16,
+      "panel": "OLED",
+      "diagonal": 6.1,
+      "pixels": "2556 × 1179",
+      "density": 460,
+      "promotion": false,
+      "alwaysOn": false,
+      "outdoor": 2000,
+      "hdr": 1600,
+      "typical": 1000,
+      "island": true,
+      "main": "48 MP · 26 mm · f/1.6",
+      "ultra": "12 MP · f/2.4",
+      "ultraField": 120,
+      "tele": "None",
+      "zoom": 2,
+      "macro": false,
+      "front": "12 MP · f/1.9",
+      "videoFps": 60,
+      "cameraControl": false,
+      "lidar": false,
+      "videoHours": 20,
+      "streamedHours": 16,
+      "audioHours": 80,
+      "magsafe": 15,
+      "port": "USB-C",
+      "frame": "Aluminium",
+      "height": 147.6,
+      "width": 71.6,
+      "thickness": 7.8,
+      "weightGrams": 171,
+      "ingress": "IP68",
+      "glass": "Ceramic Shield",
+      "network": "5G",
+      "wifi": 6,
+      "bluetooth": "5.3",
+      "usb": "480 Mb/s",
+      "dualGps": false,
+      "nfc": true,
+      "biometrics": "Face ID",
+      "sim": "Nano-SIM + eSIM",
+      "year": 2023,
+      "colours": "Black, blue, green, yellow, pink"
+    }
+  },
+  "PH-16": {
+    "category": "phones",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121029",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/iphone-16",
+      "chip": "A18",
+      "multiCore": 7620,
+      "singleCore": 2802,
+      "metal": 26042,
+      "cpu": "2P + 4E",
+      "gpu": 5,
+      "neural": 16,
+      "panel": "OLED",
+      "diagonal": 6.1,
+      "pixels": "2556 × 1179",
+      "density": 460,
+      "promotion": false,
+      "alwaysOn": false,
+      "outdoor": 2000,
+      "hdr": 1600,
+      "typical": 1000,
+      "island": true,
+      "main": "48 MP · 26 mm · f/1.6",
+      "ultra": "12 MP · f/2.2",
+      "ultraField": 120,
+      "tele": "None",
+      "zoom": 2,
+      "macro": true,
+      "front": "12 MP · f/1.9",
+      "videoFps": 60,
+      "cameraControl": true,
+      "lidar": false,
+      "videoHours": 22,
+      "streamedHours": 18,
+      "audioHours": 80,
+      "magsafe": 25,
+      "port": "USB-C",
+      "frame": "Aluminium",
+      "height": 147.6,
+      "width": 71.6,
+      "thickness": 7.8,
+      "weightGrams": 170,
+      "ingress": "IP68",
+      "glass": "Ceramic Shield",
+      "network": "5G",
+      "wifi": 7,
+      "bluetooth": "5.3",
+      "usb": "480 Mb/s",
+      "dualGps": false,
+      "nfc": true,
+      "biometrics": "Face ID",
+      "sim": "Nano-SIM + eSIM",
+      "year": 2024,
+      "colours": "Black, white, pink, teal, ultramarine"
+    }
+  },
+  "PH-16P": {
+    "category": "phones",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121031",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/iphone-16-pro",
+      "chip": "A18 Pro",
+      "multiCore": 7813,
+      "singleCore": 2896,
+      "metal": 27513,
+      "cpu": "2P + 4E",
+      "gpu": 6,
+      "neural": 16,
+      "panel": "OLED",
+      "diagonal": 6.3,
+      "pixels": "2622 × 1206",
+      "density": 460,
+      "promotion": true,
+      "alwaysOn": true,
+      "outdoor": 2000,
+      "hdr": 1600,
+      "typical": 1000,
+      "island": true,
+      "main": "48 MP · 24 mm · f/1.78",
+      "ultra": "48 MP · f/2.2",
+      "ultraField": 120,
+      "tele": "12 MP · 120 mm · f/2.8",
+      "zoom": 5,
+      "macro": true,
+      "front": "12 MP · f/1.9",
+      "videoFps": 120,
+      "cameraControl": true,
+      "lidar": true,
+      "videoHours": 27,
+      "streamedHours": 22,
+      "audioHours": 85,
+      "magsafe": 25,
+      "port": "USB-C",
+      "frame": "Titanium",
+      "height": 149.6,
+      "width": 71.5,
+      "thickness": 8.25,
+      "weightGrams": 199,
+      "ingress": "IP68",
+      "glass": "Ceramic Shield",
+      "network": "5G",
+      "wifi": 7,
+      "bluetooth": "5.3",
+      "usb": "10 Gb/s",
+      "dualGps": true,
+      "nfc": true,
+      "biometrics": "Face ID",
+      "sim": "Nano-SIM + eSIM",
+      "year": 2024,
+      "colours": "Black, white, natural or desert titanium"
+    }
+  },
+  "PH-15PLUS": {
+    "category": "phones",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/111830",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/iphone-15-plus",
+      "chip": "A16 Bionic",
+      "multiCore": 6003,
+      "singleCore": 2273,
+      "metal": 18457,
+      "cpu": "2P + 4E",
+      "gpu": 5,
+      "neural": 16,
+      "panel": "OLED",
+      "diagonal": 6.7,
+      "pixels": "2796 × 1290",
+      "density": 460,
+      "promotion": false,
+      "alwaysOn": false,
+      "outdoor": 2000,
+      "hdr": 1600,
+      "typical": 1000,
+      "island": true,
+      "main": "48 MP · 26 mm · f/1.6",
+      "ultra": "12 MP · f/2.4",
+      "ultraField": 120,
+      "tele": "None",
+      "zoom": 2,
+      "macro": false,
+      "front": "12 MP · f/1.9",
+      "videoFps": 60,
+      "cameraControl": false,
+      "lidar": false,
+      "videoHours": 26,
+      "streamedHours": 20,
+      "audioHours": 100,
+      "magsafe": 15,
+      "port": "USB-C",
+      "frame": "Aluminium",
+      "height": 160.9,
+      "width": 77.8,
+      "thickness": 7.8,
+      "weightGrams": 201,
+      "ingress": "IP68",
+      "glass": "Ceramic Shield",
+      "network": "5G",
+      "wifi": 6,
+      "bluetooth": "5.3",
+      "usb": "480 Mb/s",
+      "dualGps": false,
+      "nfc": true,
+      "biometrics": "Face ID",
+      "sim": "Nano-SIM + eSIM",
+      "year": 2023,
+      "colours": "Black, blue, green, yellow, pink"
+    }
+  },
+  "PH-16PLUS": {
+    "category": "phones",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121030",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/iphone-16-plus",
+      "chip": "A18",
+      "multiCore": 7598,
+      "singleCore": 2805,
+      "metal": 25943,
+      "cpu": "2P + 4E",
+      "gpu": 5,
+      "neural": 16,
+      "panel": "OLED",
+      "diagonal": 6.7,
+      "pixels": "2796 × 1290",
+      "density": 460,
+      "promotion": false,
+      "alwaysOn": false,
+      "outdoor": 2000,
+      "hdr": 1600,
+      "typical": 1000,
+      "island": true,
+      "main": "48 MP · 26 mm · f/1.6",
+      "ultra": "12 MP · f/2.2",
+      "ultraField": 120,
+      "tele": "None",
+      "zoom": 2,
+      "macro": true,
+      "front": "12 MP · f/1.9",
+      "videoFps": 60,
+      "cameraControl": true,
+      "lidar": false,
+      "videoHours": 27,
+      "streamedHours": 24,
+      "audioHours": 100,
+      "magsafe": 25,
+      "port": "USB-C",
+      "frame": "Aluminium",
+      "height": 160.9,
+      "width": 77.8,
+      "thickness": 7.8,
+      "weightGrams": 199,
+      "ingress": "IP68",
+      "glass": "Ceramic Shield",
+      "network": "5G",
+      "wifi": 7,
+      "bluetooth": "5.3",
+      "usb": "480 Mb/s",
+      "dualGps": false,
+      "nfc": true,
+      "biometrics": "Face ID",
+      "sim": "Nano-SIM + eSIM",
+      "year": 2024,
+      "colours": "Black, white, pink, teal, ultramarine"
+    }
+  },
+  "PH-16PM": {
+    "category": "phones",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121032",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/iphone-16-pro-max",
+      "chip": "A18 Pro",
+      "multiCore": 7723,
+      "singleCore": 2877,
+      "metal": 27051,
+      "cpu": "2P + 4E",
+      "gpu": 6,
+      "neural": 16,
+      "panel": "OLED",
+      "diagonal": 6.9,
+      "pixels": "2868 × 1320",
+      "density": 460,
+      "promotion": true,
+      "alwaysOn": true,
+      "outdoor": 2000,
+      "hdr": 1600,
+      "typical": 1000,
+      "island": true,
+      "main": "48 MP · 24 mm · f/1.78",
+      "ultra": "48 MP · f/2.2",
+      "ultraField": 120,
+      "tele": "12 MP · 120 mm · f/2.8",
+      "zoom": 5,
+      "macro": true,
+      "front": "12 MP · f/1.9",
+      "videoFps": 120,
+      "cameraControl": true,
+      "lidar": true,
+      "videoHours": 33,
+      "streamedHours": 29,
+      "audioHours": 105,
+      "magsafe": 25,
+      "port": "USB-C",
+      "frame": "Titanium",
+      "height": 163,
+      "width": 77.6,
+      "thickness": 8.25,
+      "weightGrams": 227,
+      "ingress": "IP68",
+      "glass": "Ceramic Shield",
+      "network": "5G",
+      "wifi": 7,
+      "bluetooth": "5.3",
+      "usb": "10 Gb/s",
+      "dualGps": true,
+      "nfc": true,
+      "biometrics": "Face ID",
+      "sim": "Nano-SIM + eSIM",
+      "year": 2024,
+      "colours": "Black, white, natural or desert titanium"
+    }
+  },
+  "TAB-A16": {
+    "category": "tablets",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-us/122240",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/ipad-11th-generation",
+      "chip": "A16",
+      "cpu": 5,
+      "gpu": 4,
+      "single": 2354,
+      "multi": 5803,
+      "metal": 16152,
+      "size": 11,
+      "pixels": "2360 × 1640",
+      "density": 264,
+      "brightness": 500,
+      "promotion": false,
+      "pencil": false,
+      "wifi": "6",
+      "usb": 0.48,
+      "energy": 28.93,
+      "runtime": 10,
+      "mass": 477
+    }
+  },
+  "TAB-AIR-M2": {
+    "category": "tablets",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-us/119894",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/ipad-air-11-inch-m2",
+      "chip": "M2",
+      "cpu": 8,
+      "gpu": 9,
+      "single": 2359,
+      "multi": 9934,
+      "metal": 37490,
+      "size": 11,
+      "pixels": "2360 × 1640",
+      "density": 264,
+      "brightness": 500,
+      "promotion": false,
+      "pencil": true,
+      "wifi": "6E",
+      "usb": 10,
+      "energy": 28.93,
+      "runtime": 10,
+      "mass": 462
+    }
+  },
+  "TAB-MINI": {
+    "category": "tablets",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-mide/121456",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/ipad-mini-7th-generation",
+      "chip": "A17 Pro",
+      "cpu": 6,
+      "gpu": 5,
+      "single": 2485,
+      "multi": 6631,
+      "metal": 20393,
+      "size": 8.3,
+      "pixels": "2266 × 1488",
+      "density": 326,
+      "brightness": 500,
+      "promotion": false,
+      "pencil": true,
+      "wifi": "6E",
+      "usb": 10,
+      "energy": 19.3,
+      "runtime": 10,
+      "mass": 293
+    }
+  },
+  "TAB-PRO-M4": {
+    "category": "tablets",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-ie/119892",
+      "benchmarkUrl": "https://browser.geekbench.com/ios_devices/ipad-pro-11-inch-m4-9c-cpu",
+      "chip": "M4",
+      "cpu": 9,
+      "gpu": 10,
+      "single": 3214,
+      "multi": 13241,
+      "metal": 52255,
+      "size": 11,
+      "pixels": "2420 × 1668",
+      "density": 264,
+      "brightness": 1000,
+      "promotion": true,
+      "pencil": true,
+      "wifi": "6E",
+      "usb": 40,
+      "energy": 31.29,
+      "runtime": 10,
+      "mass": 444
+    }
+  },
+  "MBA-M4": {
+    "category": "laptops",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/122209",
+      "year": 2025,
+      "chip": "M4",
+      "cpu": 10,
+      "performance": 4,
+      "efficiency": 6,
+      "bandwidth": 120,
+      "size": 13.6,
+      "panel": "Liquid Retina",
+      "pixels": "2560 × 1664",
+      "speakers": 4,
+      "web": 15,
+      "video": 18,
+      "energy": 53.8,
+      "thunderbolt": "2 × TB4",
+      "hdmi": false,
+      "wifi": "6E",
+      "weight": 1.24
+    }
+  },
+  "MBA-15-M4": {
+    "category": "laptops",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/122210",
+      "year": 2025,
+      "chip": "M4",
+      "cpu": 10,
+      "performance": 4,
+      "efficiency": 6,
+      "bandwidth": 120,
+      "size": 15.3,
+      "panel": "Liquid Retina",
+      "pixels": "2880 × 1864",
+      "speakers": 6,
+      "web": 15,
+      "video": 18,
+      "energy": 66.5,
+      "thunderbolt": "2 × TB4",
+      "hdmi": false,
+      "wifi": "6E",
+      "weight": 1.51
+    }
+  },
+  "MBP-14-M4": {
+    "category": "laptops",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121552",
+      "year": 2024,
+      "chip": "M4",
+      "cpu": 10,
+      "performance": 4,
+      "efficiency": 6,
+      "gpu": 10,
+      "bandwidth": 120,
+      "size": 14.2,
+      "panel": "Liquid Retina XDR",
+      "pixels": "3024 × 1964",
+      "speakers": 6,
+      "web": 16,
+      "video": 24,
+      "energy": 72.4,
+      "adapter": 70,
+      "thunderbolt": "3 × TB4",
+      "hdmi": true,
+      "wifi": "6E",
+      "weight": 1.55
+    }
+  },
+  "MBP-M4P": {
+    "category": "laptops",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121553",
+      "year": 2024,
+      "chip": "M4 Pro",
+      "cpu": 12,
+      "performance": 8,
+      "efficiency": 4,
+      "gpu": 16,
+      "bandwidth": 273,
+      "size": 14.2,
+      "panel": "Liquid Retina XDR",
+      "pixels": "3024 × 1964",
+      "speakers": 6,
+      "web": 14,
+      "video": 22,
+      "energy": 72.4,
+      "adapter": 70,
+      "thunderbolt": "3 × TB5",
+      "hdmi": true,
+      "wifi": "6E",
+      "weight": 1.6
+    }
+  },
+  "MBP-16-M4P": {
+    "category": "laptops",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121554",
+      "year": 2024,
+      "chip": "M4 Pro",
+      "cpu": 14,
+      "performance": 10,
+      "efficiency": 4,
+      "gpu": 20,
+      "bandwidth": 273,
+      "size": 16.2,
+      "panel": "Liquid Retina XDR",
+      "pixels": "3456 × 2234",
+      "speakers": 6,
+      "web": 17,
+      "video": 24,
+      "energy": 100,
+      "adapter": 140,
+      "thunderbolt": "3 × TB5",
+      "hdmi": true,
+      "wifi": "6E",
+      "weight": 2.14
+    }
+  },
+  "AW-S10": {
+    "category": "smartwatches",
+    "specs": {
+      "manufacturerUrl": "https://support.apple.com/en-in/121202",
+      "normal": 18,
+      "economy": 36,
+      "charging": 30,
+      "gps": "L1",
+      "dualBand": false,
+      "water": 50,
+      "brightness": 2000,
+      "density": 326,
+      "chip": "S10",
+      "storage": 64,
+      "bluetooth": "5.3",
+      "finish": "Aluminium",
+      "depth": 9.7
+    }
+  },
+  "GS-KALEID": {
+    "category": "controllers",
+    "specs": {
+      "hall": true,
+      "polling": 1000,
+      "back": 2,
+      "bumpers": 0,
+      "caps": false,
+      "platforms": "Xbox Series X|S, PC",
+      "wireless": false,
+      "connection": "Wired",
+      "cable": 3,
+      "carry": false
+    }
+  },
+  "KEY-K2P": {
+    "category": "keyboards",
+    "specs": {
+      "numpad": false,
+      "firmware": "QMK / VIA",
+      "polling": 1000,
+      "wirelessRate": 90,
+      "connectivity": "USB-C + Bluetooth",
+      "battery": 4000,
+      "runtime": 260,
+      "rgb": 130
+    }
+  },
+  "MI-4I-20": {
+    "category": "power",
+    "specs": {
+      "outputWatts": 33
+    }
+  },
+  "LOGI-G502X": {
+    "category": "mice",
+    "specs": {
+      "sensor": "HERO 25K",
+      "reportRate": 1000,
+      "interval": 1,
+      "tracking": 400,
+      "optical": true,
+      "wireless": "LIGHTSPEED",
+      "buttons": 13,
+      "chargingPort": "USB-C",
+      "feet": "PTFE"
+    }
+  },
+  "SSD-990P": {
+    "category": "ssds",
+    "specs": {
+      "read": 7450,
+      "write": 6900,
+      "randomWrite": 1550,
+      "warranty": 5,
+      "nand": "Samsung V-NAND TLC",
+      "interface": "4.0 ×4",
+      "form": "M.2 2280"
+    }
+  },
+  "RYZEN-7600": {
+    "category": "cpus",
+    "specs": {
+      "architecture": "Zen 4",
+      "cores": 6,
+      "threads": 12,
+      "secondLevel": 6,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  "RTX-4060-8GB": {
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "encoders": 1,
+      "memoryType": "GDDR6",
+      "bus": 128,
+      "supply": 550,
+      "temperature": 90
+    }
+  }
+}

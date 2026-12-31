@@ -1,3 +1,4 @@
+import { comparisonProfile } from '../../../shared/profile.mjs'
 import { withMeasurements, measurements } from '../catalogue/measurements.js'
 import { z } from 'zod'
 import { Product } from '../catalogue/product.js'
@@ -14,7 +15,7 @@ const batch = z.array(z.strictObject({
   name: z.string().trim().min(1).max(150),
   brand: z.string().trim().min(1).max(80),
   specs: z.record(z.string().regex(/^[a-zA-Z]+$/), z.union([z.string(), z.number(), z.boolean()]))
-})).min(1).max(1000)
+})).min(1).max(5000)
 
 export async function validateBatch(input) {
   const result = batch.safeParse(input)
@@ -34,7 +35,7 @@ export async function validateBatch(input) {
       }
     }
     product.specs = measured.specs
-    for (const [key, rule] of Object.entries(categories[category].specs)) {
+    for (const [key, rule] of Object.entries(comparisonProfile(categories[category], [measured]).specs)) {
       if ((hardwareKeys[category]?.includes(key) || rule.direction || rule.type === 'url') && !Object.hasOwn(product.specs, key)) {
         throw Error(sku + ' missing ' + key)
       }

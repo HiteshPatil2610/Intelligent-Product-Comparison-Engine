@@ -1,3 +1,4 @@
+import { comparisonProfile } from '../../shared/profile.mjs'
 import { expect, it } from 'vitest'
 import request from 'supertest'
 import { createApp } from '../src/app.js'
@@ -19,7 +20,7 @@ for (const [key, rules] of Object.entries(categories)) {
     if (!rules.fixedBands) return
     for (const p of items) {
       expect(p.specs.manufacturerUrl).toMatch(/^https:\/\//)
-      for (const [id, field] of Object.entries(rules.specs)) {
+      for (const [id, field] of Object.entries(comparisonProfile(rules, [p]).specs)) {
         if (field.direction) expect(p.specs[id]).toBeDefined()
       }
     }

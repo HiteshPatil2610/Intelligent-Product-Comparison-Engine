@@ -1,3 +1,4 @@
+import { comparisonProfile } from '../../shared/profile.mjs'
 import { it, expect } from 'vitest'
 import { categories } from '../src/catalogue/categories.js'
 import { samples } from '../src/catalogue/samples.js'
@@ -7,10 +8,12 @@ for (const [id, rules] of Object.entries(categories)) {
   if (!rules.fixedBands) continue
   const items = samples.filter(p => p.category === id)
   it(id + ' preserves rankings under reordering and proportional priorities', () => {
-    const weights = Object.fromEntries(Object.entries(rules.specs)
+    const active = comparisonProfile(rules, items)
+    const weights = Object.fromEntries(Object.entries(active.specs)
       .filter(([, field]) => field.direction).map(([key, field]) => [key, field.weight * 2]))
-    const actual = rankProducts([...items].reverse(), rules, weights)
-    const expected = rankProducts(items, rules)
+    const actual = rankProducts([...items].reverse(), active, weights)
+    const expected = rankProducts(items, active)
+    expect(actual.ranking).toHaveLength(items.length)
     expect(actual.ranking).toEqual(expected.ranking)
     expect(actual.winners).toEqual(expected.winners)
     expect(actual.criteria.map(c => c.maxPoints)).toEqual(expected.criteria.map(c => c.maxPoints))

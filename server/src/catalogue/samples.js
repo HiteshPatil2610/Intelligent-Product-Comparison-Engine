@@ -1,3 +1,4 @@
+import { variants } from './templates.js'
 import { withMeasurements } from './measurements.js'
 import amd from './amd.json' with { type: 'json' }
 import imported from './imported.json' with { type: 'json' }
@@ -61,8 +62,9 @@ export const samples = [
   ...buildSamples('power-banks', powerBanks),
   ...phones,
   ...hardwareProducts,
-  ...additionalProducts,
+  ...additionalProducts.map(withMeasurements),
   ...driveVariants,
   ...imported.map(withMeasurements),
-  ...amd.map(withMeasurements)
+  ...amd.map(withMeasurements),
+  ...variants.map(withMeasurements)
 ]
