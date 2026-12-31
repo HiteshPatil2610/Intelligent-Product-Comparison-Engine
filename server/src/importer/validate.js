@@ -1,6 +1,12 @@
+import { withMeasurements, measurements } from '../catalogue/measurements.js'
 import { z } from 'zod'
 import { Product } from '../catalogue/product.js'
 import { categories } from '../catalogue/categories.js'
+
+const hardwareKeys = {
+  cpus: ['cores', 'threads', 'cache', 'turbo', 'socket'],
+  gpus: ['power', 'bandwidth', 'vram']
+}
 
 const batch = z.array(z.strictObject({
   sku: z.string().trim().toUpperCase().regex(/^[A-Z0-9-]{2,40}$/),
@@ -21,8 +27,15 @@ export async function validateBatch(input) {
     const { sku, category, specs } = product
     if (seen.has(sku)) throw Error('Duplicate SKU ' + sku)
     seen.add(sku)
+    const measured = withMeasurements(product)
+    for (const key of Object.keys(measurements[category] ?? {})) {
+      if (Object.hasOwn(specs, key) && specs[key] !== measured.specs[key]) {
+        throw Error(sku + ' unverified benchmark ' + key)
+      }
+    }
+    product.specs = measured.specs
     for (const [key, rule] of Object.entries(categories[category].specs)) {
-      if ((rule.direction || rule.type === 'url') && !Object.hasOwn(specs, key)) {
+      if ((hardwareKeys[category]?.includes(key) || rule.direction || rule.type === 'url') && !Object.hasOwn(product.specs, key)) {
         throw Error(sku + ' missing ' + key)
       }
     }

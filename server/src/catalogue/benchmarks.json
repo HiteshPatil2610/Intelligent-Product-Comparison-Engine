@@ -1,0 +1,638 @@
+{
+  "retrieved": "2026-12-31T05:39:53.454Z",
+  "charts": {
+    "mark": "https://www.cpubenchmark.net/high_end_cpus.html",
+    "single": "https://www.cpubenchmark.net/singleThread.html",
+    "games": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html"
+  },
+  "rows": {
+    "CPU-14900K": {
+      "name": "Core i9-14900K",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 58126,
+        "singleThread": 4689
+      }
+    },
+    "CPU-14700K": {
+      "name": "Core i7-14700K",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 51858,
+        "singleThread": 4452
+      }
+    },
+    "CPU-14600K": {
+      "name": "Core i5-14600K",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 38302,
+        "singleThread": 4262
+      }
+    },
+    "CPU-14400F": {
+      "name": "Core i5-14400F",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 25364,
+        "singleThread": 3700
+      }
+    },
+    "RTX-5090": {
+      "name": "GeForce RTX 5090",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 32,
+      "scores": {
+        "raster": 167.3,
+        "rayFps": 100.8
+      }
+    },
+    "RTX-5080": {
+      "name": "GeForce RTX 5080",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 128.3,
+        "rayFps": 74
+      }
+    },
+    "RTX-5070TI": {
+      "name": "GeForce RTX 5070 Ti",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 116.8,
+        "rayFps": 66.2
+      }
+    },
+    "RTX-5070": {
+      "name": "GeForce RTX 5070",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 12,
+      "scores": {
+        "raster": 96.4,
+        "rayFps": 51.5
+      }
+    },
+    "CPU-13900K": {
+      "name": "Core i9-13900K",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 57990,
+        "singleThread": 4592
+      }
+    },
+    "CPU-13700K": {
+      "name": "Core i7-13700K",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 45565,
+        "singleThread": 4324
+      }
+    },
+    "CPU-13600K": {
+      "name": "Core i5-13600K",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 37417,
+        "singleThread": 4110
+      }
+    },
+    "CPU-13500": {
+      "name": "Core i5-13500",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 30601,
+        "singleThread": 3843
+      }
+    },
+    "CPU-13900": {
+      "name": "Core i9-13900",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 44388,
+        "singleThread": 4268
+      }
+    },
+    "CPU-13700": {
+      "name": "Core i7-13700",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 35809,
+        "singleThread": 4092
+      }
+    },
+    "CPU-13600": {
+      "name": "Core i5-13600",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 30943,
+        "singleThread": 4022
+      }
+    },
+    "CPU-13400": {
+      "name": "Core i5-13400",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 23896,
+        "singleThread": 3590
+      }
+    },
+    "CPU-14500": {
+      "name": "Core i5-14500",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 30401,
+        "singleThread": 3925
+      }
+    },
+    "CPU-14600": {
+      "name": "Core i5-14600",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 35716,
+        "singleThread": 4160
+      }
+    },
+    "CPU-14700": {
+      "name": "Core i7-14700",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 40114,
+        "singleThread": 4232
+      }
+    },
+    "CPU-14900": {
+      "name": "Core i9-14900",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 44310,
+        "singleThread": 4311
+      }
+    },
+    "CPU-14500T": {
+      "name": "Core i5-14500T",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 22780,
+        "singleThread": 3732
+      }
+    },
+    "CPU-14700T": {
+      "name": "Core i7-14700T",
+      "brand": "Intel",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 30822,
+        "singleThread": 3924
+      }
+    },
+    "RTX-5050-8GB": {
+      "name": "GeForce RTX 5050 · 8 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 8,
+      "scores": {
+        "raster": 45.2,
+        "rayFps": 18.7
+      }
+    },
+    "RTX-5060-8GB": {
+      "name": "GeForce RTX 5060 · 8 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 8,
+      "scores": {
+        "raster": 59.8,
+        "rayFps": 24.6
+      }
+    },
+    "RTX-5060TI-16GB": {
+      "name": "GeForce RTX 5060 Ti · 16 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 73.4,
+        "rayFps": 38.9
+      }
+    },
+    "RTX-5060TI-8GB": {
+      "name": "GeForce RTX 5060 Ti · 8 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 8,
+      "scores": {
+        "raster": 68.6,
+        "rayFps": 26.6
+      }
+    },
+    "RTX-4060-8GB": {
+      "name": "GeForce RTX 4060 · 8 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 8,
+      "scores": {
+        "raster": 47.6,
+        "rayFps": 21.3
+      }
+    },
+    "RTX-4080-16GB": {
+      "name": "GeForce RTX 4080 · 16 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 117.5,
+        "rayFps": 68.4
+      }
+    },
+    "RTX-4090-24GB": {
+      "name": "GeForce RTX 4090 · 24 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 24,
+      "scores": {
+        "raster": 143.4,
+        "rayFps": 87.7
+      }
+    },
+    "RTX-4080SUPER-16GB": {
+      "name": "GeForce RTX 4080 Super · 16 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 118.6,
+        "rayFps": 69.5
+      }
+    },
+    "RTX-4070TISUPER-16GB": {
+      "name": "GeForce RTX 4070 Ti Super · 16 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 104,
+        "rayFps": 60
+      }
+    },
+    "RTX-4070TI-12GB": {
+      "name": "GeForce RTX 4070 Ti · 12 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 12,
+      "scores": {
+        "raster": 97.9,
+        "rayFps": 55.3
+      }
+    },
+    "RTX-4070SUPER-12GB": {
+      "name": "GeForce RTX 4070 Super · 12 GB",
+      "brand": "NVIDIA",
+      "category": "gpus",
+      "vram": 12,
+      "scores": {
+        "raster": 91.2,
+        "rayFps": 43.6
+      }
+    },
+    "RYZEN-9600X": {
+      "name": "Ryzen 5 9600X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 29997,
+        "singleThread": 4569
+      }
+    },
+    "RYZEN-9700X": {
+      "name": "Ryzen 7 9700X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 36907,
+        "singleThread": 4643
+      }
+    },
+    "RYZEN-9800X3D": {
+      "name": "Ryzen 7 9800X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 39915,
+        "singleThread": 4420
+      }
+    },
+    "RYZEN-9900X": {
+      "name": "Ryzen 9 9900X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 54274,
+        "singleThread": 4671
+      }
+    },
+    "RYZEN-9950X": {
+      "name": "Ryzen 9 9950X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 65682,
+        "singleThread": 4726
+      }
+    },
+    "RYZEN-9950X3D": {
+      "name": "Ryzen 9 9950X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 70128,
+        "singleThread": 4737
+      }
+    },
+    "RX-9070XT-16GB": {
+      "name": "Radeon RX 9070 XT · 16 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 116.5,
+        "rayFps": 55.5
+      }
+    },
+    "RX-9070-16GB": {
+      "name": "Radeon RX 9070 · 16 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 104,
+        "rayFps": 47.6
+      }
+    },
+    "RX-9060XT-16GB": {
+      "name": "Radeon RX 9060 XT · 16 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 67.3,
+        "rayFps": 31
+      }
+    },
+    "RX-9060XT-8GB": {
+      "name": "Radeon RX 9060 XT · 8 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 8,
+      "scores": {
+        "raster": 62.5,
+        "rayFps": 20.2
+      }
+    },
+    "RYZEN-7600": {
+      "name": "Ryzen 5 7600",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 26961,
+        "singleThread": 3907
+      }
+    },
+    "RYZEN-7600X": {
+      "name": "Ryzen 5 7600X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 28249,
+        "singleThread": 4127
+      }
+    },
+    "RYZEN-7700": {
+      "name": "Ryzen 7 7700",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 34306,
+        "singleThread": 4050
+      }
+    },
+    "RYZEN-7700X": {
+      "name": "Ryzen 7 7700X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 35460,
+        "singleThread": 4174
+      }
+    },
+    "RYZEN-7800X3D": {
+      "name": "Ryzen 7 7800X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 34284,
+        "singleThread": 3760
+      }
+    },
+    "RYZEN-7900": {
+      "name": "Ryzen 9 7900",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 48008,
+        "singleThread": 4121
+      }
+    },
+    "RYZEN-7900X": {
+      "name": "Ryzen 9 7900X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 51204,
+        "singleThread": 4225
+      }
+    },
+    "RYZEN-7900X3D": {
+      "name": "Ryzen 9 7900X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 50177,
+        "singleThread": 4116
+      }
+    },
+    "RYZEN-7950X": {
+      "name": "Ryzen 9 7950X",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 62107,
+        "singleThread": 4250
+      }
+    },
+    "RYZEN-7950X3D": {
+      "name": "Ryzen 9 7950X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 62305,
+        "singleThread": 4145
+      }
+    },
+    "RYZEN-9900X3D": {
+      "name": "Ryzen 9 9900X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 56031,
+        "singleThread": 4627
+      }
+    },
+    "RYZEN-9850X3D": {
+      "name": "Ryzen 7 9850X3D",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 41341,
+        "singleThread": 4708
+      }
+    },
+    "RYZEN-9600": {
+      "name": "Ryzen 5 9600",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 29246,
+        "singleThread": 4378
+      }
+    },
+    "RYZEN-8700G": {
+      "name": "Ryzen 7 8700G",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 31464,
+        "singleThread": 3920
+      }
+    },
+    "RYZEN-8600G": {
+      "name": "Ryzen 5 8600G",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 25160,
+        "singleThread": 3875
+      }
+    },
+    "RYZEN-8500G": {
+      "name": "Ryzen 5 8500G",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 21337,
+        "singleThread": 3873
+      }
+    },
+    "RYZEN-8400F": {
+      "name": "Ryzen 5 8400F",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 24345,
+        "singleThread": 3684
+      }
+    },
+    "RYZEN-8700F": {
+      "name": "Ryzen 7 8700F",
+      "brand": "AMD",
+      "category": "cpus",
+      "scores": {
+        "cpuMark": 30820,
+        "singleThread": 3873
+      }
+    },
+    "RX-7900XTX-24GB": {
+      "name": "Radeon RX 7900 XTX · 24 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 24,
+      "scores": {
+        "raster": 122.3,
+        "rayFps": 50.5
+      }
+    },
+    "RX-7900XT-20GB": {
+      "name": "Radeon RX 7900 XT · 20 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 20,
+      "scores": {
+        "raster": 108,
+        "rayFps": 43.5
+      }
+    },
+    "RX-7800XT-16GB": {
+      "name": "Radeon RX 7800 XT · 16 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 84.7,
+        "rayFps": 33.5
+      }
+    },
+    "RX-7700XT-12GB": {
+      "name": "Radeon RX 7700 XT · 12 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 12,
+      "scores": {
+        "raster": 72.7,
+        "rayFps": 25.3
+      }
+    },
+    "RX-7600XT-16GB": {
+      "name": "Radeon RX 7600 XT · 16 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 16,
+      "scores": {
+        "raster": 50.2,
+        "rayFps": 18.1
+      }
+    },
+    "RX-7600-8GB": {
+      "name": "Radeon RX 7600 · 8 GB",
+      "brand": "AMD",
+      "category": "gpus",
+      "vram": 8,
+      "scores": {
+        "raster": 45.4,
+        "rayFps": 9.3
+      }
+    }
+  }
+}

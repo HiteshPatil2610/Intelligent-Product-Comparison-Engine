@@ -5,28 +5,27 @@ function preset(id, label, description, weights) {
 
 export const presets = {
   cpus: [
-    preset('gaming', 'Gaming', 'Favours P-cores, boost frequency and cache.', {
-      performance: 35, turbo: 35, cache: 25, efficiency: 5
+    preset('gaming', 'Gaming proxy', 'Emphasises single-thread speed. Cache-sensitive game FPS may differ.', {
+      singleThread: 75, cpuMark: 25
     }),
-    preset('rendering', 'Rendering', 'Rewards parallel resources for heavily threaded work.', {
-      performance: 35, efficiency: 40, turbo: 15, cache: 10
+    preset('rendering', 'Parallel work', 'CPU Mark measures a mix of workloads, including multi-threaded tasks.', {
+      cpuMark: 100
     }),
-    preset('compact', 'Compact PC', 'Prioritises lower maximum turbo power for limited cooling.', {
-      turboPower: 60, performance: 20, turbo: 15, cache: 5
+    preset('single', 'Single thread', 'Isolates PassMark single-thread results.', {
+      singleThread: 100
     })
   ],
   gpus: [
-    preset('gaming', 'Ray tracing', 'Emphasises graphics cores, ray tracing and bandwidth.', {
-      cuda: 35, ray: 35, bandwidth: 20, vram: 10
+    preset('raster', 'Raster gaming', 'Uses only measured 1440p Ultra raster FPS.', { raster: 100 }),
+    preset('gaming', 'Ray tracing', 'Uses only measured 1440p Ultra ray-traced FPS.', { rayFps: 100 }),
+    preset('ai', 'Local AI memory', 'Estimates model fit from VRAM and bandwidth. Check runtime compatibility separately.', {
+      vram: 80, bandwidth: 20
     }),
-    preset('ai', 'Local AI', 'Prioritises VRAM and tensor throughput. Check model memory requirements separately.', {
-      vram: 45, tensor: 35, bandwidth: 20
+    preset('video', 'Editing memory', 'Prioritises bandwidth and VRAM. Encoding speed is unmeasured.', {
+      bandwidth: 60, vram: 40
     }),
-    preset('video', 'Video editing', 'Rewards parallel video encoders, VRAM and bandwidth.', {
-      encoders: 35, vram: 25, bandwidth: 20, cuda: 20
-    }),
-    preset('compact', 'Power limited', 'Favours lower board power for smaller systems.', {
-      power: 65, cuda: 20, vram: 15
+    preset('compact', 'Power limited', 'Balances rated board power with raster FPS. Ratings are approximate.', {
+      power: 65, raster: 35
     })
   ],
   monitors: [
@@ -59,7 +58,7 @@ export const presets = {
       read: 30, randomRead: 35, capacity: 35
     }),
     preset('editing', 'Video editing', 'Favours large sequential transfers and write endurance.', {
-      write: 40, read: 25, endurance: 20, capacity: 15
+      write: 45, read: 30, endurance: 25
     }),
     preset('system', 'System drive', 'Emphasises random I/O. Peak IOPS are a proxy for mixed workloads.', {
       randomRead: 45, randomWrite: 30, read: 15, write: 10
@@ -103,10 +102,10 @@ export const presets = {
   ],
   phones: [
     preset('gaming', 'Gaming', 'GPU and CPU benchmarks account for 85 points.', {
-      metal: 45, multiCore: 25, singleCore: 15, videoHours: 10, magsafe: 5
+      metal: 45, multiCore: 25, singleCore: 15, promotion: 10, videoHours: 5
     }),
-    preset('photography', 'Photography', 'Prioritises optical reach and 4K frame rate. These cannot measure image quality.', {
-      zoom: 40, videoFps: 25, multiCore: 15, metal: 10, videoHours: 10
+    preset('photography', 'Photography', 'Prioritises optical reach, macro support and 4K frame rate. These cannot measure image quality.', {
+      zoom: 35, macro: 20, videoFps: 20, multiCore: 10, metal: 5, videoHours: 10
     }),
     preset('travel', 'Travel', 'Prioritises playback, streaming and wireless charging.', {
       videoHours: 35, streamedHours: 25, magsafe: 15, singleCore: 15, weightGrams: 8, thickness: 2

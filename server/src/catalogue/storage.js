@@ -16,8 +16,8 @@ export const storageProfiles = {
         randomWrite: ['Random write', 'kIOPS', [1550, 1000, 1400, 800], [10, 0, 1800]]
       },
       'Storage & endurance': {
-        capacity: ['Capacity', 'TB', [1, 1, 4, 2], [15, 0, 4, 'higher', 1]],
-        endurance: ['Rated writes', 'TBW', [600, 600, 2400, 1200], [5, 0, 2400]],
+        capacity: ['Capacity', 'TB', [1, 1, 4, 2], [20, 0, 4, 'higher', 1]],
+        endurance: ['Rated writes', 'TBW', [600, 600, 2400, 1200], [0, 0, 2400]],
         warranty: ['Limited warranty up to', 'years', [5, 5, 5, 5]],
         cache: ['Cache architecture', '', ['1 GB LPDDR4', '1 GB LPDDR4', 'Host memory buffer', 'Host memory buffer']],
         nand: ['NAND', '', Array(4).fill('Samsung V-NAND TLC')],
@@ -37,8 +37,8 @@ export const storageProfiles = {
     ],
     groups: {
       'Rated memory profile': {
-        capacity: ['Kit capacity', 'GB', [32, 16, 32, 64], [35, 0, 64, 'higher', 16]],
-        speed: ['Transfer rate', 'MT/s', [6000, 5200, 6400, 5600], [35, 3200, 8000]],
+        capacity: ['Kit capacity', 'GB', [32, 16, 32, 64], [40, 0, 64, 'higher', 16]],
+        speed: ['Transfer rate', 'MT/s', [6000, 5200, 6400, 5600], [30, 3200, 8000]],
         latency: ['CAS delay', 'ns', [10, 15.385, 10, 14.286], [25, 7, 20, 'lower']],
         timings: ['CL–tRCD–tRP', '', ['30-36-36', '40-40-40', '32-39-39', '40-40-40']],
         voltage: ['Profile voltage', 'V', [1.4, 1.25, 1.4, 1.25], [5, 1.1, 1.5, 'lower']],

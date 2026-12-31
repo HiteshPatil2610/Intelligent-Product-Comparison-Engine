@@ -1,6 +1,15 @@
+import { amdModels, parseAmd } from './amd.js'
 import { load } from 'cheerio'
 
 const intelPages = [
+  'https://www.intel.com/content/www/us/en/products/sku/230496/intel-core-i913900k-processor-36m-cache-up-to-5-80-ghz/specifications.html',
+  'https://www.intel.com/content/www/us/en/products/sku/230500/intel-core-i713700k-processor-30m-cache-up-to-5-40-ghz/specifications.html',
+  'https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html',
+  'https://www.intel.com/content/www/us/en/products/sku/230580/intel-core-i513500-processor-24m-cache-up-to-4-80-ghz/specifications.html',
+  'https://www.intel.com/content/www/us/en/products/sku/230499/intel-core-i913900-processor-36m-cache-up-to-5-60-ghz/specifications.html',
+  'https://www.intel.com/content/www/us/en/products/sku/230490/intel-core-i713700-processor-30m-cache-up-to-5-20-ghz/specifications.html',
+  'https://www.intel.com/content/www/us/en/products/sku/230574/intel-core-i513600-processor-24m-cache-up-to-5-00-ghz/specifications.html',
+  'https://www.intel.com/content/www/us/en/products/sku/230495/intel-core-i513400-processor-20m-cache-up-to-4-60-ghz/specifications.html',
   'https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html',
   'https://www.intel.com/content/www/us/en/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html',
   'https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html',
@@ -26,9 +35,9 @@ function capture(value, pattern, field) {
 
 export function parseIntel(html, manufacturerUrl) {
   const $ = load(html)
-  const id = capture(manufacturerUrl, /processor-(14\d{3}t?)-/i, 'Intel model').toUpperCase()
-  const series = capture(manufacturerUrl, /intel-core-(i\d)-/, 'Intel series')
-  if (!$('title').text().includes('processor ' + id + ' ')) throw Error('Intel model mismatch ' + id)
+  const id = capture(manufacturerUrl, /(?:processor-|intel-core-i\d)(1[34]\d{3}[tk]?)-/i, 'Intel model').toUpperCase()
+  const series = capture(manufacturerUrl, /intel-core-(i\d)/, 'Intel series')
+  if (!$('title').text().match(new RegExp('(?:processor |' + series + '-)' + id + ' ', 'i'))) throw Error('Intel model mismatch ' + id)
   const fields = new Map(rows($, 'table').filter(row => row.length === 2))
   const number = (key, unit = '') => Number(capture(fields.get(key),
     new RegExp('^([0-9.]+)' + (unit ? ' ' + unit : '') + '$'), key))
@@ -58,13 +67,19 @@ export function parseIntel(html, manufacturerUrl) {
   return { sku: 'CPU-' + id, category: 'cpus', brand: 'Intel', name: 'Core ' + series + '-' + id, specs }
 }
 
-export function parseNvidia(html) {
+const adaBandwidth = {
+  '4090': 1008, '4080 SUPER': 736, '4080': 716.8, '4070 Ti SUPER': 672,
+  '4070 Ti': 504, '4070 SUPER': 504, '4060': 272
+}
+
+export function parseNvidia(html, ada = false) {
+  const anchor = ada ? 'GeForce RTX 4090' : 'GeForce RTX 5060 Ti'
   const $ = load(html)
   const table = $('table').toArray().map(el => rows($, el))
-    .find(data => data.some(row => row.includes('GeForce RTX 5060 Ti')))
+    .find(data => data.some(row => row.includes(anchor)))
   if (!table) throw Error('Missing GeForce comparison table')
-  const header = table.find(row => row.includes('GeForce RTX 5060 Ti'))
-  return Object.entries(bandwidth).flatMap(([model, rate]) => {
+  const header = table.find(row => row.includes(anchor))
+  return Object.entries(ada ? adaBandwidth : bandwidth).flatMap(([model, rate]) => {
     const column = header.indexOf('GeForce RTX ' + model)
     if (column < 1) throw Error('Missing RTX ' + model)
     function cell(label) {
@@ -74,21 +89,21 @@ export function parseNvidia(html) {
     }
     const number = (label, pattern = /^([0-9.]+)$/) => Number(capture(cell(label), pattern, label))
     const memory = cell('Standard Memory Config')
-    const sizes = capture(memory, /^(\d+ GB(?: \/ \d+ GB)*) GDDR[67]$/, 'VRAM').split(' / ')
+    const sizes = capture(memory, /^(\d+ GB(?: \/ \d+ GB)*) GDDR[67]X?$/, 'VRAM').split(' / ')
     const specs = {
-      manufacturerUrl: nvidiaPage, architecture: 'Blackwell',
+      manufacturerUrl: nvidiaPage, architecture: ada ? 'Ada Lovelace' : 'Blackwell',
       cuda: number('NVIDIA CUDA'), boost: number('Boost Clock'), base: number('Base Clock'),
       ray: number('Ray Tracing Cores', /(\d+) TFLOPS$/),
       tensor: number('Tensor Cores', /(\d+) AI TOPS$/),
-      encoders: number('NVIDIA Encoder', /^(\d+)x Ninth Generation/),
-      memoryType: capture(memory, /(GDDR[67])$/, 'memory type'),
+      encoders: number('NVIDIA Encoder', /^(\d+)x (?:Ninth|8th) Generation/),
+      memoryType: capture(memory, /(GDDR[67]X?)$/, 'memory type'),
       bus: number('Memory Interface Width', /^(\d+)-bit$/), bandwidth: rate,
       power: number('Total Graphics Power'), supply: number('Required System Power'),
       temperature: number('Maximum GPU Temperature')
     }
     return sizes.map(size => ({
-      sku: 'RTX-' + model.toUpperCase().replace(' ', '') + '-' + parseInt(size) + 'GB',
-      category: 'gpus', brand: 'NVIDIA', name: 'GeForce RTX ' + model + ' · ' + size,
+      sku: 'RTX-' + model.toUpperCase().replaceAll(' ', '') + '-' + parseInt(size) + 'GB',
+      category: 'gpus', brand: 'NVIDIA', name: 'GeForce RTX ' + model.replace('SUPER', 'Super') + ' · ' + size,
       specs: { ...specs, vram: parseInt(size) }
     }))
   })
@@ -100,8 +115,19 @@ async function download(url) {
   return response.text()
 }
 
-export async function collect() {
+export async function collectAmd() {
+  const products = []
+  for (const model of amdModels) products.push(parseAmd(await download(model.url), model))
+  return products
+}
+
+export async function collectIntelNvidia() {
   const products = []
   for (const url of intelPages) products.push(parseIntel(await download(url), url))
-  return products.concat(parseNvidia(await download(nvidiaPage)))
+  const html = await download(nvidiaPage)
+  return products.concat(parseNvidia(html), parseNvidia(html, true))
+}
+
+export async function collect() {
+  return (await collectIntelNvidia()).concat(await collectAmd())
 }

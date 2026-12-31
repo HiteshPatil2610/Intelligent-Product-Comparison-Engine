@@ -92,5 +92,10 @@ export function rankProducts(products, category, weights) {
   const gap = ranking[0].score - ranking[1].score
   const winners = ranking.filter(row => ranking[0].score - row.score <= 1e-9).map(row => row.sku)
   const outcome = winners.length > 1 ? 'tie' : 'winner'
-  return { outcome, winners, gap, close: outcome === 'winner' && gap < 1, excluded, criteria, ranking }
+  // A raw spec advantage may be small after weighting. Attribute the actual
+  // point gap to the top two products, excluding identical or capped results.
+  const differences = outcome === 'tie' ? [] : criteria.map(({ key, label }) => ({
+    key, label, delta: ranking[0].points[key] - ranking[1].points[key]
+  })).filter(d => Math.abs(d.delta) > 1e-9).sort((a, b) => b.delta - a.delta)
+  return { outcome, winners, gap, close: outcome === 'winner' && gap < 1, excluded, criteria, ranking, differences }
 }

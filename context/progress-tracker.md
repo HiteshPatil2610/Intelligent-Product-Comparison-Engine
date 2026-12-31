@@ -49,3 +49,13 @@ Added 32 sourced records in eight categories, bringing the catalogue to 67 real 
 ## Phase 5 · Product imports
 
 Added a validated, insert-only CLI and an offline snapshot of six Intel CPUs and four NVIDIA GPU configurations. The catalogue now has 77 real products plus 16 demo entries. The first Atlas import inserted 10 and the repeat preserved all 10. The GPU power band now starts at 100 W to distinguish the lower-power cards. See README for the preview and apply workflow. Live extraction is limited to the configured model list.
+
+## Phase 5.1 · Cross-brand comparisons
+
+Added six Ryzen 9000 CPUs and four RX 9000 configurations via the AMD importer. Atlas holds 103 entries including 16 demos. A shared snapshot supplies 16 CPU and 12 GPU benchmark records. The default scoring engine now uses matched measurements. See README for refresh commands and preset changes.
+
+## Catalogue expansion and compact BSON
+
+149 Atlas records (133 real configurations and 16 demos). Added 26 CPUs, 13 GPUs and seven SSD configurations. A single batch matched 67 desktop processors and graphics cards. Default processor and graphics scores now use frozen best-observed references. See comparison-engine.md. The browser requests one category at a time.
+
+The local database uses the v1 dictionary. The old server cannot decode compact records. The migration verified 149 identical API results. Logical BSON totals were 72,285 bytes in plain form and 51,069 bytes packed plus a 6,152-byte recovery dictionary. AMD returned HTTP 403 during repeated live reads. The bundled snapshot is available offline.

@@ -3,15 +3,15 @@ import { readFile, writeFile } from 'node:fs/promises'
 import mongoose from 'mongoose'
 import { insertMissing } from '../catalogue/seedProducts.js'
 import { validateBatch } from './validate.js'
-import { collect } from './sources.js'
+import { collect, collectAmd } from './sources.js'
 
 async function main() {
   const { values } = parseArgs({ options: {
-    live: { type: 'boolean' }, file: { type: 'string' },
+    live: { type: 'boolean' }, amd: { type: 'boolean' }, file: { type: 'string' },
     save: { type: 'string' }, apply: { type: 'boolean' }
   } })
-  if (Boolean(values.live) === Boolean(values.file)) throw Error('Choose --live or --file path.json')
-  const input = values.live ? await collect() : JSON.parse(await readFile(values.file, 'utf8'))
+  if ([values.live, values.amd, values.file].filter(Boolean).length !== 1) throw Error('Choose --live, --amd or --file path.json')
+  const input = values.amd ? await collectAmd() : values.live ? await collect() : JSON.parse(await readFile(values.file, 'utf8'))
   const products = await validateBatch(input)
   console.table(products.map(({ sku, category, name }) => ({ sku, category, name })))
   if (values.save) {

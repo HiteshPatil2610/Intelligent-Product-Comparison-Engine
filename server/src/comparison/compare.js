@@ -45,6 +45,10 @@ export function compareHandler(catalogue, available) {
       }
     }
 
-    res.json({ category, ...rankProducts(products, rules, preset?.weights ?? weights) })
+    res.json({
+      category,
+      benchmarks: rules.sources ? { retrieved: rules.retrieved, sources: rules.sources } : undefined,
+      ...rankProducts(products, rules, preset?.weights ?? weights)
+    })
   }
 }

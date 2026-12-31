@@ -62,10 +62,11 @@ The earlier selection-relative formula applies to accessories. Phones use fixed 
 | CPU multi-core | 0–10000 | 25 |
 | CPU single-core | 0–4000 | 18 |
 | Metal GPU | 0–40000 | 17 |
-| Video / streaming | 0–35 / 0–30 hours | 15 + 5 |
-| Optical zoom in | 1–6x | 6 |
-| 4K Dolby Vision | 0–120 fps | 6 |
-| MagSafe | 0–30 W | 5 |
+| Video / streaming | 0–35 / 0–30 hours | 12 + 5 |
+| Optical zoom in | 1–6x | 5 |
+| 4K Dolby Vision | 0–120 fps | 4 |
+| MagSafe | 0–30 W | 4 |
+| Macro / ProMotion | Boolean | 3 + 4 |
 | Weight | 130–250 g, lower wins | 2 |
 | Thickness | 6–11 mm, lower wins | 1 |
 
@@ -95,17 +96,34 @@ For real devices [Budget](../shared/budget.mjs) accepts browser-local INR quotes
 
 ## Expanded hardware profiles
 
-The profile files in server/src/catalogue define four models per new category. Each row follows model order. Only rows with a scoring band earn points. The following are default allocations out of 100. Category presets replace those allocations.
+The profile files in server/src/catalogue define the initial models for each category. Each row follows model order. Only rows with a scoring band earn points. The following are default allocations out of 100. Category presets replace those allocations.
 
 | Profile | Source file | Allocation and interpretation |
 | --- | --- | --- |
-| cpus | compute.js | 50 cores, 25 turbo, 15 cache, 10 lower peak power. Thread counts stay descriptive to avoid counting cores twice. |
-| gpus | compute.js | 35 CUDA cores, 15 ray tracing, 30 memory capacity and bandwidth, 10 AI and encoding, 10 lower board power. Reference cards only. |
+| cpus | compute.js | 60 CPU Mark, 40 single thread. Hardware topology stays descriptive. |
+| gpus | compute.js | 75 raster, 25 ray tracing. Both use 1440p Ultra FPS. |
 | monitors | desk.js | 35 pixel count, 35 refresh, 15 brightness, 10 stand adjustment, 5 HDMI 2.1. Pixel count and refresh have diminishing returns. |
 | keyboards | desk.js | 40 layout, 20 wired polling, 15 runtime, 25 dimensions and mass. The travel preset explicitly prioritises portability. |
-| ssds | storage.js | 45 sequential throughput, 35 random I/O, 15 capacity, 5 endurance. Compare the listed capacities because speed ratings vary by SKU. |
-| ram | storage.js | 35 capacity, 35 transfer rate, 25 CAS delay, 5 lower voltage. CAS delay in ns equals 2000 × CL / MT/s. |
+| ssds | storage.js | 45 sequential throughput, 35 random I/O, 20 capacity. TBW scales with capacity in this set and has zero default weight. Compare the listed capacities because speed ratings vary by SKU. |
+| ram | storage.js | 40 capacity, 30 transfer rate, 25 CAS delay, 5 lower voltage. CAS delay in ns equals 2000 × CL / MT/s. |
 | tablets | mobile.js | 60 CPU and GPU benchmarks, 25 screen and stylus support, 15 USB, runtime and mass. Use the nine-core M4 result for the 256 GB model. |
 | earbuds | mobile.js | 50 listening time, 30 noise controls, 10 sensors and protection, 10 charging and mass. Pro and standard listening conditions differ. |
 
 Lower power ratings describe cooling or supply requirements. They do not measure performance per watt. Tests compare the preset API with explicit weights and exercise a change of winner in every new profile.
+
+## Cross-brand scoring
+
+For each metric, divide its raw value by a fixed reference, clamp to 0–1, then multiply by its share of the 100-point budget. The references freeze the highest measurements in the December 2026 sample. The Ryzen 9 9950X3D and GeForce RTX 5090 set these ceilings. Weights are editorial choices. They do not change when adding a third product. Scores at the ceiling saturate, so recheck them after a refresh.
+
+| Metric | Reference | Default points |
+| --- | ---: | ---: |
+| CPU Mark | 70,128 | 60 |
+| Single thread | 4,737 | 40 |
+| Raster FPS | 167.3 | 75 |
+| Ray-traced FPS | 100.8 | 25 |
+
+Raw FPS and CPU results appear in the comparison rows. Compare those raw values to estimate a difference for one workload. The CPU gaming preset is a proxy and does not capture game-specific cache effects. GPU AI and editing presets use memory specifications only. They cannot predict inference or encoding speeds. Board power is a vendor rating, not a measured efficiency result.
+
+The differences array lists the signed point contribution from each differing criterion between the leader and runner-up. Its sum equals the unrounded score gap. Ties have no attribution.
+
+The refresh script matches full model names and uses the capacity suffix for RX 9060 XT and RTX 5060 Ti. Missing or conflicting measurements abort the refresh. The server applies the reviewed snapshot by SKU, category, brand, exact name and GPU VRAM on every read. A missing weighted result withholds the ranking. A mismatched record never inherits older benchmark numbers stored in MongoDB.

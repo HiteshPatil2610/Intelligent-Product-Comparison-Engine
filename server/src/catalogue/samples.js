@@ -1,3 +1,5 @@
+import { withMeasurements } from './measurements.js'
+import amd from './amd.json' with { type: 'json' }
 import imported from './imported.json' with { type: 'json' }
 import { additionalProducts } from './expansion.js'
 // Fictional demonstration products. Prices in these tables are whole rupees.
@@ -31,11 +33,36 @@ function buildSamples(category, rows) {
   }))
 }
 
+// Samsung publishes performance per capacity. Share only the family-level fields.
+function drive(base, capacity, read, write, randomRead, randomWrite, cache) {
+  const product = hardwareProducts.find(p => p.sku === base)
+  const label = capacity < 1 ? capacity * 1000 + ' GB' : capacity + ' TB'
+  return {
+    ...product, sku: base + '-' + capacity * 1000, name: product.name.split(' · ')[0] + ' · ' + label,
+    specs: {
+      ...product.specs, capacity, read, write, randomRead, randomWrite,
+      endurance: capacity * 600, cache: cache ?? product.specs.cache
+    }
+  }
+}
+
+const driveVariants = [
+  drive('SSD-980P', 0.25, 6400, 2700, 500, 600, '512 MB LPDDR4'),
+  drive('SSD-980P', 0.5, 6900, 5000, 800, 1000, '512 MB LPDDR4'),
+  drive('SSD-980P', 2, 7000, 5100, 1000, 1000, '2 GB LPDDR4'),
+  drive('SSD-990P', 2, 7450, 6900, 1400, 1550, '2 GB LPDDR4'),
+  drive('SSD-990EP', 1, 7150, 6300, 850, 1350),
+  drive('SSD-990EP', 2, 7250, 6300, 1000, 1350),
+  drive('SSD-990E', 1, 5000, 4200, 680, 800)
+]
+
 export const samples = [
   ...buildSamples('headphones', headphones),
   ...buildSamples('power-banks', powerBanks),
   ...phones,
   ...hardwareProducts,
   ...additionalProducts,
-  ...imported
+  ...driveVariants,
+  ...imported.map(withMeasurements),
+  ...amd.map(withMeasurements)
 ]

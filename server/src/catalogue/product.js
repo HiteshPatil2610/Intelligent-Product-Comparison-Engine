@@ -1,3 +1,4 @@
+import { unpack } from './compact.js'
 import mongoose from 'mongoose'
 import { z } from 'zod'
 import { categories } from './categories.js'
@@ -32,7 +33,7 @@ const productSchema = new mongoose.Schema({
     required: true,
     validate: {
       validator(value) {
-        return specSchemas.get(this.category)?.safeParse(value).success === true
+        return specSchemas.get(this.category)?.safeParse(unpack(value)).success === true
       },
       message: 'Invalid specifications for this product category'
     }

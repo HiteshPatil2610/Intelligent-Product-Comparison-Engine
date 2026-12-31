@@ -66,7 +66,7 @@ it('uses local prices without modifying catalogue defaults', () => {
 })
 
 it.each([
-  ['cpus', 'rendering', 'CPU-14900K', 'compact', 'CPU-14400F'],
+  ['cpus', 'rendering', 'CPU-14700K', 'single', 'RYZEN-9700X'],
   ['gpus', 'ai', 'RTX-5090', 'compact', 'RTX-5070'],
   ['monitors', 'esports', 'ASUS-VG27AQML1A', 'console', 'ASUS-VG28UQL1A'],
   ['keyboards', 'office', 'KEY-K4P', 'coding', 'KEY-K8P'],
@@ -75,7 +75,8 @@ it.each([
   ['tablets', 'drawing', 'TAB-PRO-M4', 'reading', 'TAB-MINI'],
   ['earbuds', 'fitness', 'BUD-P3', 'travel', 'BUD-P2']
 ])('%s changes the recommendation for different priorities', async (category, a, first, b, second) => {
-  const skus = samples.filter(p => p.category === category).slice(0, 4).map(p => p.sku)
+  const skus = category === 'cpus' ? [first, second] :
+    samples.filter(p => p.category === category).slice(0, 4).map(p => p.sku)
   for (const [preset, expected] of [[a, first], [b, second]]) {
     const { body } = await compare({ skus, preset }).expect(200)
     expect(body.winners).toEqual([expected])

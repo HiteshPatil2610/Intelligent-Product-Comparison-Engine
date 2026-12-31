@@ -2,9 +2,9 @@
 
 **Raccoon Compare** helps shoppers compare two to four products by price and features, then rank them according to personal priorities.
 
-## Phase 4 · Comparison API
+## Comparison API
 
-The catalogue contains 77 real products across 15 categories. Each comparison links to the manufacturer, and phones and tablets include Geekbench snapshots. Two separate demo categories contain 16 fictional accessories. Use Differences only and Show points to inspect the results. Connection diagnostics live at /status.
+The catalogue contains 133 real products across 15 categories. Each comparison links to the manufacturer, and phones and tablets include Geekbench snapshots. Two separate demo categories contain 16 fictional accessories. Use Differences only and Show points to inspect the results. Connection diagnostics live at /status.
 
 | Category | Models | Usage presets |
 | --- | ---: | --- |
@@ -15,18 +15,18 @@ The catalogue contains 77 real products across 15 categories. Each comparison li
 | Gaming mice | 5 | Competitive gaming, Productivity |
 | Game controllers | 5 | Competitive, Couch gaming |
 | Power banks | 4 | Travel, Fast charging |
-| Processors | 10 | Gaming, Rendering, Compact PC |
-| Graphics cards | 8 | Ray tracing, Local AI, Video editing, Power limited |
+| Processors | 42 | Gaming proxy, Parallel work, Single thread |
+| Graphics cards | 25 | Raster gaming, Ray tracing, Local AI memory, Editing memory, Power limited |
 | Monitors | 4 | Esports, Productivity, Console |
 | Mechanical keyboards | 4 | Gaming, Spreadsheets, Programming, Travel |
-| NVMe SSDs | 4 | Game library, Video editing, System drive |
+| NVMe SSDs | 11 | Game library, Video editing, System drive |
 | DDR5 RAM | 4 | Gaming, Virtual machines, Low voltage |
 | Tablets | 4 | Gaming, Illustration, Productivity, Reading |
 | TWS earbuds | 4 | Travel, Workouts, Long listening |
 
 Try selecting all four keyboards and switching between Programming and Spreadsheets. Use Show points to see how dedicated navigation keys and the number pad change the result. Run `npm.cmd run seed` after pulling catalogue changes to insert missing SKUs.
 
-The CPU and GPU profiles compare Intel 14th generation desktops and RTX 50 series reference cards respectively. These hardware scores cannot predict game frame rates or certify compatibility. The tablet profile uses Geekbench 7 snapshots for the listed configurations. See the [scoring guide](context/comparison-engine.md) for profile boundaries.
+Compare Intel Core 13th and 14th generation with AMD Ryzen 7000–9000, or NVIDIA RTX 40/50 with AMD Radeon RX 7000/9000. Select the RX 9070 and RTX 5070 and switch between Raster gaming and Ray tracing to see how the workload changes the lead. The tablet profile uses Geekbench 7 snapshots for the listed configurations. See the [scoring guide](context/comparison-engine.md) for profile boundaries.
 
 Budget is also available for every real category. Enter a current INR quote for each selected item. Quotes stay in the browser until you reload or switch categories. The cheapest product earns 60 price points and a product costing twice as much earns 30. The remaining 40 points use the category defaults. The fictional demos use their sample prices.
 
@@ -43,7 +43,7 @@ Open [the development page](http://127.0.0.1:5173). Stop both processes with Ctr
 
 ## Try the API without Atlas
 
-Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with 93 catalogue entries. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
+Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with 149 catalogue entries. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
 
 | GET path | Response |
 |---|---|
@@ -96,7 +96,7 @@ Run `node benchmark.mjs` to time just the scoring calculation. See [the scoring 
 
 ## Product importer
 
-Run from the project root after installing dependencies. Previewing does not require MongoDB. Live mode reads six Intel specification pages and the [NVIDIA comparison table](https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/). The [source adapter](server/src/importer/sources.js) lists the supported models. Bandwidth is maintained separately from the [RTX 50 series specifications](https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/). The importer runs on demand.
+Run from the project root after installing dependencies. Previewing does not require MongoDB. Live mode reads 14 Intel and 34 AMD specification pages plus the [NVIDIA comparison table](https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/). The [source adapter](server/src/importer/sources.js) lists the supported models. Memory bandwidth is maintained separately per NVIDIA model. The importer runs on demand.
 
 ```powershell
 # Preview the live feed and save a new file for review
@@ -112,3 +112,35 @@ npm.cmd run import -- --file preview.json --apply
 The save option requires a new filename. Check specifications before using `--apply`. A file is an array of 1–1,000 products like [the checked-in snapshot](server/src/catalogue/imported.json). Each item needs sku, category, brand, name and specs. All 15 real categories accept JSON files. Use the exact field keys and units from `GET /api/categories`, including all scored fields and source URLs. SKUs are trimmed and uppercased. Missing required values, duplicate identifiers in one file, unknown fields and invalid types stop validation before any database writes.
 
 Existing records stay unchanged even when the source changes. A database failure can leave a partial batch, so rerun after fixing the cause. The checked-in snapshot is included in demo and seed mode. Other imports affect only the configured database. Refresh the browser after an import. The live parsers rely on vendor table layouts and may need maintenance when those pages change.
+
+## Phase 5.1 · Cross-brand benchmarks
+
+The AMD adapter reads 24 Ryzen CPUs and ten Radeon configurations, including separate 8 GB and 16 GB RX 9060 XT cards. It checks the model name, units and memory size before importing. Examples include the [Ryzen 7 9700X](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html) and [RX 9070 XT](https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html).
+
+```powershell
+npm.cmd run import -- --amd
+npm.cmd run import -- --amd --apply
+npm.cmd run benchmarks -- benchmarks-review.json
+```
+
+The first command previews only AMD products and the second inserts missing SKUs. The last command collects a new benchmark snapshot for all configured processors and graphics cards, including the original models. Use a new filename. Check the resulting model matches, chart methodology and scoring ranges before replacing `server/src/catalogue/benchmarks.json` and restarting the API. Refreshing benchmarks never writes to Atlas. Both demo and database reads use the same reviewed snapshot. The API returns the retrieval date and links with CPU and GPU comparisons.
+
+Default CPU scores blend 60% [PassMark CPU Mark](https://www.cpubenchmark.net/high_end_cpus.html) with 40% [single-thread results](https://www.cpubenchmark.net/singleThread.html). GPU scores use 75% raster and 25% ray-traced FPS at 1440p Ultra from [Tom’s Hardware](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html). Scores are weighted indices, not percentage speed differences. PassMark results aggregate different systems. GPU performance varies by game and settings. See the [normalisation details](context/comparison-engine.md).
+
+For CPU and GPU imports, add a matching manufacturer record to the catalogue snapshot and refresh the benchmark file first. Validation rejects unknown benchmark identities and conflicting results. The CPU Compact PC preset has been retired because vendor power limits are defined differently. Use `single` for single-thread performance or `rendering` for the general CPU Mark proxy. GPU `gaming` selects ray tracing and `raster` selects raster performance. Vendor-specific scoring keys such as `cuda` are now display-only.
+
+## Compact storage and catalogue updates
+
+The browser loads products one category at a time and caches visited categories until reload. Use the model search above larger lists. A result shows the largest point gain and trade-off between first and second place.
+
+Seed and import validate readable specifications before storing compact BSON. The API expands them using [dictionary v1](server/src/catalogue/dictionary-v1.json). Keep this file with your backups and never reorder its entries. Existing uncompressed documents remain readable. Use the following commands from the repository root with the intended database configured in server/.env.
+
+```powershell
+npm.cmd run storage
+npm.cmd run storage -- --apply
+npm.cmd run storage -- --expand --apply
+```
+
+The first command previews BSON sizes. The second converts raw records, checks each round trip and archives the dictionary in specDictionaries. The third reverses compression. Expand records before using an older server without dictionary support. The migration only replaces specs when the previous value still matches. A failed run can be repeated. Reported sizes exclude indexes, allocator overhead and physical storage compression.
+
+Vendor sites can refuse automated requests or change their layout. For offline imports use `npm.cmd run seed` for the entire bundled catalogue or `npm.cmd run import -- --file server/src/catalogue/amd.json --apply` for the AMD subset. CPU and GPU benchmark updates remain separate from hardware specifications.

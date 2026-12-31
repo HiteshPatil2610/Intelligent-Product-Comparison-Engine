@@ -11,11 +11,13 @@ const scoring = {
   multiCore: [25, 0, 10000],
   singleCore: [18, 0, 4000],
   metal: [17, 0, 40000],
-  videoHours: [15, 0, 35],
+  videoHours: [12, 0, 35],
   streamedHours: [5, 0, 30],
-  zoom: [6, 1, 6],
-  videoFps: [6, 0, 120],
-  magsafe: [5, 0, 30],
+  zoom: [5, 1, 6],
+  videoFps: [4, 0, 120],
+  macro: [3, 0, 1],
+  promotion: [4, 0, 1],
+  magsafe: [4, 0, 30],
   weightGrams: [2, 130, 250, 'lower'],
   thickness: [1, 6, 11, 'lower']
 }

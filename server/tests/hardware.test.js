@@ -16,7 +16,9 @@ it.each(Object.keys(hardwareCategories))('validates and ranks the %s profile', a
   for (const field of scored) expect(field.max).toBeGreaterThan(field.min)
   for (const product of products) {
     await new Product(product).validate()
-    for (const field of Object.keys(specs)) expect(product.specs[field]).toBeDefined()
+    for (const [field, spec] of Object.entries(specs)) {
+      if (!spec.vendor || spec.vendor === product.brand) expect(product.specs[field]).toBeDefined()
+    }
   }
   const skus = products.map(p => p.sku)
   const { body } = await request(app).post('/api/compare').send({ skus }).expect(200)

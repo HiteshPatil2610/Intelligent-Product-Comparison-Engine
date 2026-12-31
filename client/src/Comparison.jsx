@@ -19,15 +19,27 @@ async function api(path, signal) {
 
 export default function Comparison() {
   const [catalogue, setCatalogue] = useState()
+  const [itemsByCategory, setItemsByCategory] = useState({})
   const [error, setError] = useState('')
   const [category, setCategory] = useState('phones')
   useEffect(() => {
     const controller = new AbortController()
-    Promise.all(['categories', 'products'].map(path => api(path, controller.signal)))
-      .then(([rules, items]) => setCatalogue({ rules, items }))
+    api('categories', controller.signal)
+      .then(rules => setCatalogue({ rules }))
       .catch(err => { if (!controller.signal.aborted) setError(err.message) })
     return () => controller.abort()
   }, [])
+
+  const items = itemsByCategory[category]
+  useEffect(() => {
+    if (items) return
+    const controller = new AbortController()
+    setError('')
+    api('products?category=' + encodeURIComponent(category), controller.signal)
+      .then(products => setItemsByCategory(current => ({ ...current, [category]: products })))
+      .catch(err => { if (!controller.signal.aborted) setError(err.message) })
+    return () => controller.abort()
+  }, [category, items])
 
   return <div className="compare">
     <header><div className="wrap brand"><ArrowLeftRight size={30} />Raccoon Compare
@@ -49,8 +61,8 @@ export default function Comparison() {
           </div>
         )}
       </nav>}
-      {error ? <p role="alert">{error} <a href="/">Retry</a></p> : !catalogue ? 'Loading products…' :
-        <Sheet key={category} rules={catalogue.rules[category]} items={catalogue.items.filter(p => p.category === category)} />}
+      {error ? <p role="alert">{error} <a href="/">Retry</a></p> : !catalogue || !items ? 'Loading products…' :
+        <Sheet key={category} rules={catalogue.rules[category]} items={items} />}
     </main>
   </div>
 }
@@ -75,6 +87,10 @@ function initialSelection(items, category) {
 
 function Sheet({ items, rules: category }) {
   const [selected, setSelected] = useState(() => initialSelection(items, category))
+  const [query, setQuery] = useState('')
+  const term = query.trim().toLowerCase()
+  const matches = items.filter(p => [p.brand, p.name, p.sku].join(' ').toLowerCase().includes(term))
+  const visible = term ? items.filter(p => selected.includes(p.sku) || matches.includes(p)) : items
   const [diff, setDiff] = useState(false)
   const [points, setPoints] = useState(false)
   const [mode, setMode] = useState('default')
@@ -109,6 +125,7 @@ function Sheet({ items, rules: category }) {
   for (const [key, rule] of Object.entries({ ...rules.common, ...rules.specs })) {
     if (rule.type === 'url') continue
     const values = products.map(p => Object.hasOwn(rules.common, key) ? p[key] : p.specs[key])
+    if (values.every(value => value == null)) continue
     if (diff && new Set(values).size < 2) continue
     const group = rule.group || 'Specifications'
     if (!groups.has(group)) groups.set(group, [])
@@ -123,7 +140,17 @@ function Sheet({ items, rules: category }) {
     result.close ? 'Close result · Less than one point separates the top two products.' : ''
   return <>
     {rules.description && <p className="scope">{rules.description}</p>}
-    <div className="picker">{items.map(item => {
+    {rules.sources && <p className="scope">
+      Benchmark snapshot · {rules.retrieved.slice(0, 10)}
+      {Object.entries(rules.sources).map(([label, href]) =>
+        <span key={href}> · <a href={href} target="_blank" rel="noreferrer">{label}</a></span>)}
+    </p>}
+    {items.length > 8 && <label className="model-filter">
+      <input type="search" aria-label="Search models" placeholder="Search brand, model or SKU"
+        value={query} onChange={event => setQuery(event.target.value)} />
+      <span>{matches.length} of {items.length} models · {selected.length} selected</span>
+    </label>}
+    <div className="picker">{visible.map(item => {
       const on = selected.includes(item.sku)
       return <button key={item.sku} aria-pressed={on} disabled={on ? selected.length <= 2 : selected.length >= 4}
         onClick={() => toggle(item.sku)}>{on && <Check size={15} />}{item.name}</button>
@@ -170,6 +197,11 @@ function Sheet({ items, rules: category }) {
       <label><input type="checkbox" checked={points} onChange={e => setPoints(e.target.checked)} /> Show points</label>
     </div>
     {message && <p role="status">{message}</p>}
+    {result.differences?.length > 0 && <p className="score-reason">
+      <strong>{result.ranking[0].name}</strong> leads {result.ranking[1].name} by {result.gap < 0.01 ? 'less than 0.01' : result.gap.toFixed(2)} points.
+      {' '}Largest gain · {result.differences[0].label} (+{result.differences[0].delta.toFixed(2)}).
+      {result.differences.at(-1).delta < 0 && <> Largest trade-off · {result.differences.at(-1).label} ({result.differences.at(-1).delta.toFixed(2)}).</>}
+    </p>}
     <div className="scroll" tabIndex={0} aria-label="Scrollable comparison">
       <table style={{ minWidth: 158 + 190 * products.length }}>
         <thead><tr><th scope="col">Product<span className="sub">Score out of 100</span></th>
@@ -209,6 +241,10 @@ function Sheet({ items, rules: category }) {
       </table>
     </div>
     <details><summary><ChevronRight size={18} />How scores work</summary>
+      {rules.sources && <p>Each benchmark earns its weight multiplied by the measured result divided by its reference value, capped at full points.
+        {Object.entries(rules.specs).filter(([, field]) => field.group === 'Benchmarks').map(([key, field]) =>
+          <span key={key}> {field.label} · {field.max.toLocaleString('en-IN')} {field.unit}.</span>)}
+        {' '}These fixed references are the highest results in the December 2026 snapshot. Adding another model keeps each hardware score unchanged.</p>}
       {rules.fixedBands ? <>
         <p>Hardware metrics earn points within fixed ranges. Scores apply to this category only.
           {rules.description ? '' : ' Phone benchmarks are snapshots. Playback is estimated. Subjective camera quality is excluded.'}</p>

@@ -1,9 +1,209 @@
 [
   {
+    "sku": "CPU-13900K",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i9-13900K",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230496/intel-core-i913900k-processor-36m-cache-up-to-5-80-ghz/specifications.html",
+      "cores": 24,
+      "performance": 8,
+      "efficiency": 16,
+      "threads": 32,
+      "turbo": 5.8,
+      "pBase": 3,
+      "eBase": 2.2,
+      "eBoost": 4.3,
+      "cache": 36,
+      "secondLevel": 32,
+      "graphics": "UHD 770",
+      "socket": "LGA1700",
+      "memory": 5600,
+      "ddrFour": 3200,
+      "basePower": 125,
+      "turboPower": 253
+    }
+  },
+  {
+    "sku": "CPU-13700K",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i7-13700K",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230500/intel-core-i713700k-processor-30m-cache-up-to-5-40-ghz/specifications.html",
+      "cores": 16,
+      "performance": 8,
+      "efficiency": 8,
+      "threads": 24,
+      "turbo": 5.4,
+      "pBase": 3.4,
+      "eBase": 2.5,
+      "eBoost": 4.2,
+      "cache": 30,
+      "secondLevel": 24,
+      "graphics": "UHD 770",
+      "socket": "LGA1700",
+      "memory": 5600,
+      "ddrFour": 3200,
+      "basePower": 125,
+      "turboPower": 253
+    }
+  },
+  {
+    "sku": "CPU-13600K",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i5-13600K",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html",
+      "cores": 14,
+      "performance": 6,
+      "efficiency": 8,
+      "threads": 20,
+      "turbo": 5.1,
+      "pBase": 3.5,
+      "eBase": 2.6,
+      "eBoost": 3.9,
+      "cache": 24,
+      "secondLevel": 20,
+      "graphics": "UHD 770",
+      "socket": "LGA1700",
+      "memory": 5600,
+      "ddrFour": 3200,
+      "basePower": 125,
+      "turboPower": 181
+    }
+  },
+  {
+    "sku": "CPU-13500",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i5-13500",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230580/intel-core-i513500-processor-24m-cache-up-to-4-80-ghz/specifications.html",
+      "cores": 14,
+      "performance": 6,
+      "efficiency": 8,
+      "threads": 20,
+      "turbo": 4.8,
+      "pBase": 2.5,
+      "eBase": 1.8,
+      "eBoost": 3.5,
+      "cache": 24,
+      "secondLevel": 11.5,
+      "graphics": "UHD 770",
+      "socket": "LGA1700",
+      "memory": 4800,
+      "ddrFour": 3200,
+      "basePower": 65,
+      "turboPower": 154
+    }
+  },
+  {
+    "sku": "CPU-13900",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i9-13900",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230499/intel-core-i913900-processor-36m-cache-up-to-5-60-ghz/specifications.html",
+      "cores": 24,
+      "performance": 8,
+      "efficiency": 16,
+      "threads": 32,
+      "turbo": 5.6,
+      "pBase": 2,
+      "eBase": 1.5,
+      "eBoost": 4.2,
+      "cache": 36,
+      "secondLevel": 32,
+      "graphics": "UHD 770",
+      "socket": "LGA1700",
+      "memory": 5600,
+      "ddrFour": 3200,
+      "basePower": 65,
+      "turboPower": 219
+    }
+  },
+  {
+    "sku": "CPU-13700",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i7-13700",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230490/intel-core-i713700-processor-30m-cache-up-to-5-20-ghz/specifications.html",
+      "cores": 16,
+      "performance": 8,
+      "efficiency": 8,
+      "threads": 24,
+      "turbo": 5.2,
+      "pBase": 2.1,
+      "eBase": 1.5,
+      "eBoost": 4.1,
+      "cache": 30,
+      "secondLevel": 24,
+      "graphics": "UHD 770",
+      "socket": "LGA1700",
+      "memory": 5600,
+      "ddrFour": 3200,
+      "basePower": 65,
+      "turboPower": 219
+    }
+  },
+  {
+    "sku": "CPU-13600",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i5-13600",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230574/intel-core-i513600-processor-24m-cache-up-to-5-00-ghz/specifications.html",
+      "cores": 14,
+      "performance": 6,
+      "efficiency": 8,
+      "threads": 20,
+      "turbo": 5,
+      "pBase": 2.7,
+      "eBase": 2,
+      "eBoost": 3.7,
+      "cache": 24,
+      "secondLevel": 11.5,
+      "graphics": "UHD 770",
+      "socket": "LGA1700",
+      "memory": 4800,
+      "ddrFour": 3200,
+      "basePower": 65,
+      "turboPower": 154
+    }
+  },
+  {
+    "sku": "CPU-13400",
+    "category": "cpus",
+    "brand": "Intel",
+    "name": "Core i5-13400",
+    "specs": {
+      "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/230495/intel-core-i513400-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+      "cores": 10,
+      "performance": 6,
+      "efficiency": 4,
+      "threads": 16,
+      "turbo": 4.6,
+      "pBase": 2.5,
+      "eBase": 1.8,
+      "eBoost": 3.3,
+      "cache": 20,
+      "secondLevel": 9.5,
+      "graphics": "UHD 730",
+      "socket": "LGA1700",
+      "memory": 4800,
+      "ddrFour": 3200,
+      "basePower": 65,
+      "turboPower": 148
+    }
+  },
+  {
     "sku": "CPU-14500",
     "category": "cpus",
-    "name": "Core i5-14500",
     "brand": "Intel",
+    "name": "Core i5-14500",
     "specs": {
       "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/specifications.html",
       "cores": 14,
@@ -27,8 +227,8 @@
   {
     "sku": "CPU-14600",
     "category": "cpus",
-    "name": "Core i5-14600",
     "brand": "Intel",
+    "name": "Core i5-14600",
     "specs": {
       "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/236845/intel-core-i5-processor-14600-24m-cache-up-to-5-20-ghz/specifications.html",
       "cores": 14,
@@ -52,8 +252,8 @@
   {
     "sku": "CPU-14700",
     "category": "cpus",
-    "name": "Core i7-14700",
     "brand": "Intel",
+    "name": "Core i7-14700",
     "specs": {
       "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html",
       "cores": 20,
@@ -77,8 +277,8 @@
   {
     "sku": "CPU-14900",
     "category": "cpus",
-    "name": "Core i9-14900",
     "brand": "Intel",
+    "name": "Core i9-14900",
     "specs": {
       "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/236793/intel-core-i9-processor-14900-36m-cache-up-to-5-80-ghz/specifications.html",
       "cores": 24,
@@ -102,8 +302,8 @@
   {
     "sku": "CPU-14500T",
     "category": "cpus",
-    "name": "Core i5-14500T",
     "brand": "Intel",
+    "name": "Core i5-14500T",
     "specs": {
       "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/236780/intel-core-i5-processor-14500t-24m-cache-up-to-4-80-ghz/specifications.html",
       "cores": 14,
@@ -127,8 +327,8 @@
   {
     "sku": "CPU-14700T",
     "category": "cpus",
-    "name": "Core i7-14700T",
     "brand": "Intel",
+    "name": "Core i7-14700T",
     "specs": {
       "manufacturerUrl": "https://www.intel.com/content/www/us/en/products/sku/236794/intel-core-i7-processor-14700t-33m-cache-up-to-5-20-ghz/specifications.html",
       "cores": 20,
@@ -152,8 +352,8 @@
   {
     "sku": "RTX-5050-8GB",
     "category": "gpus",
-    "name": "GeForce RTX 5050 · 8 GB",
     "brand": "NVIDIA",
+    "name": "GeForce RTX 5050 · 8 GB",
     "specs": {
       "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
       "architecture": "Blackwell",
@@ -175,8 +375,8 @@
   {
     "sku": "RTX-5060-8GB",
     "category": "gpus",
-    "name": "GeForce RTX 5060 · 8 GB",
     "brand": "NVIDIA",
+    "name": "GeForce RTX 5060 · 8 GB",
     "specs": {
       "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
       "architecture": "Blackwell",
@@ -198,8 +398,8 @@
   {
     "sku": "RTX-5060TI-16GB",
     "category": "gpus",
-    "name": "GeForce RTX 5060 Ti · 16 GB",
     "brand": "NVIDIA",
+    "name": "GeForce RTX 5060 Ti · 16 GB",
     "specs": {
       "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
       "architecture": "Blackwell",
@@ -221,8 +421,8 @@
   {
     "sku": "RTX-5060TI-8GB",
     "category": "gpus",
-    "name": "GeForce RTX 5060 Ti · 8 GB",
     "brand": "NVIDIA",
+    "name": "GeForce RTX 5060 Ti · 8 GB",
     "specs": {
       "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
       "architecture": "Blackwell",
@@ -239,6 +439,167 @@
       "supply": 600,
       "temperature": 87,
       "vram": 8
+    }
+  },
+  {
+    "sku": "RTX-4060-8GB",
+    "category": "gpus",
+    "brand": "NVIDIA",
+    "name": "GeForce RTX 4060 · 8 GB",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "cuda": 3072,
+      "boost": 2.46,
+      "base": 1.83,
+      "ray": 35,
+      "tensor": 242,
+      "encoders": 1,
+      "memoryType": "GDDR6",
+      "bus": 128,
+      "bandwidth": 272,
+      "power": 115,
+      "supply": 550,
+      "temperature": 90,
+      "vram": 8
+    }
+  },
+  {
+    "sku": "RTX-4080-16GB",
+    "category": "gpus",
+    "brand": "NVIDIA",
+    "name": "GeForce RTX 4080 · 16 GB",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "cuda": 9728,
+      "boost": 2.51,
+      "base": 2.21,
+      "ray": 113,
+      "tensor": 780,
+      "encoders": 2,
+      "memoryType": "GDDR6X",
+      "bus": 256,
+      "bandwidth": 716.8,
+      "power": 320,
+      "supply": 750,
+      "temperature": 90,
+      "vram": 16
+    }
+  },
+  {
+    "sku": "RTX-4090-24GB",
+    "category": "gpus",
+    "brand": "NVIDIA",
+    "name": "GeForce RTX 4090 · 24 GB",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "cuda": 16384,
+      "boost": 2.52,
+      "base": 2.23,
+      "ray": 191,
+      "tensor": 1321,
+      "encoders": 2,
+      "memoryType": "GDDR6X",
+      "bus": 384,
+      "bandwidth": 1008,
+      "power": 450,
+      "supply": 850,
+      "temperature": 90,
+      "vram": 24
+    }
+  },
+  {
+    "sku": "RTX-4080SUPER-16GB",
+    "category": "gpus",
+    "brand": "NVIDIA",
+    "name": "GeForce RTX 4080 Super · 16 GB",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "cuda": 10240,
+      "boost": 2.55,
+      "base": 2.29,
+      "ray": 121,
+      "tensor": 836,
+      "encoders": 2,
+      "memoryType": "GDDR6X",
+      "bus": 256,
+      "bandwidth": 736,
+      "power": 320,
+      "supply": 750,
+      "temperature": 90,
+      "vram": 16
+    }
+  },
+  {
+    "sku": "RTX-4070TISUPER-16GB",
+    "category": "gpus",
+    "brand": "NVIDIA",
+    "name": "GeForce RTX 4070 Ti Super · 16 GB",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "cuda": 8448,
+      "boost": 2.61,
+      "base": 2.34,
+      "ray": 102,
+      "tensor": 706,
+      "encoders": 2,
+      "memoryType": "GDDR6X",
+      "bus": 256,
+      "bandwidth": 672,
+      "power": 285,
+      "supply": 700,
+      "temperature": 90,
+      "vram": 16
+    }
+  },
+  {
+    "sku": "RTX-4070TI-12GB",
+    "category": "gpus",
+    "brand": "NVIDIA",
+    "name": "GeForce RTX 4070 Ti · 12 GB",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "cuda": 7680,
+      "boost": 2.61,
+      "base": 2.31,
+      "ray": 93,
+      "tensor": 641,
+      "encoders": 2,
+      "memoryType": "GDDR6X",
+      "bus": 192,
+      "bandwidth": 504,
+      "power": 285,
+      "supply": 700,
+      "temperature": 90,
+      "vram": 12
+    }
+  },
+  {
+    "sku": "RTX-4070SUPER-12GB",
+    "category": "gpus",
+    "brand": "NVIDIA",
+    "name": "GeForce RTX 4070 Super · 12 GB",
+    "specs": {
+      "manufacturerUrl": "https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/",
+      "architecture": "Ada Lovelace",
+      "cuda": 7168,
+      "boost": 2.48,
+      "base": 1.98,
+      "ray": 82,
+      "tensor": 568,
+      "encoders": 1,
+      "memoryType": "GDDR6X",
+      "bus": 192,
+      "bandwidth": 504,
+      "power": 220,
+      "supply": 650,
+      "temperature": 90,
+      "vram": 12
     }
   }
 ]

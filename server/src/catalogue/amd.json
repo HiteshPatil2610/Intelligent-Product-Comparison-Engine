@@ -1,0 +1,692 @@
+[
+  {
+    "sku": "RYZEN-9600X",
+    "name": "Ryzen 5 9600X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+      "architecture": "Zen 5",
+      "cores": 6,
+      "threads": 12,
+      "turbo": 5.4,
+      "base": 3.9,
+      "cache": 32,
+      "secondLevel": 6,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9700X",
+    "name": "Ryzen 7 9700X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
+      "architecture": "Zen 5",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5.5,
+      "base": 3.8,
+      "cache": 32,
+      "secondLevel": 8,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9800X3D",
+    "name": "Ryzen 7 9800X3D",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+      "architecture": "Zen 5",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5.2,
+      "base": 4.7,
+      "cache": 96,
+      "secondLevel": 8,
+      "tdp": 120,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9900X",
+    "name": "Ryzen 9 9900X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html",
+      "architecture": "Zen 5",
+      "cores": 12,
+      "threads": 24,
+      "turbo": 5.6,
+      "base": 4.4,
+      "cache": 64,
+      "secondLevel": 12,
+      "tdp": 120,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9950X",
+    "name": "Ryzen 9 9950X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html",
+      "architecture": "Zen 5",
+      "cores": 16,
+      "threads": 32,
+      "turbo": 5.7,
+      "base": 4.3,
+      "cache": 64,
+      "secondLevel": 16,
+      "tdp": 170,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9950X3D",
+    "name": "Ryzen 9 9950X3D",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+      "architecture": "Zen 5",
+      "cores": 16,
+      "threads": 32,
+      "turbo": 5.7,
+      "base": 4.3,
+      "cache": 128,
+      "secondLevel": 16,
+      "tdp": 170,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RX-9070XT-16GB",
+    "name": "Radeon RX 9070 XT · 16 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+      "vram": 16,
+      "architecture": "RDNA 4",
+      "units": 64,
+      "stream": 4096,
+      "accelerators": 64,
+      "boost": 2.97,
+      "game": 2.4,
+      "memoryType": "GDDR6",
+      "bus": 256,
+      "bandwidth": 640,
+      "power": 304,
+      "supply": 750
+    }
+  },
+  {
+    "sku": "RX-9070-16GB",
+    "name": "Radeon RX 9070 · 16 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html",
+      "vram": 16,
+      "architecture": "RDNA 4",
+      "units": 56,
+      "stream": 3584,
+      "accelerators": 56,
+      "boost": 2.52,
+      "game": 2.07,
+      "memoryType": "GDDR6",
+      "bus": 256,
+      "bandwidth": 640,
+      "power": 220,
+      "supply": 650
+    }
+  },
+  {
+    "sku": "RX-9060XT-16GB",
+    "name": "Radeon RX 9060 XT · 16 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+      "vram": 16,
+      "architecture": "RDNA 4",
+      "units": 32,
+      "stream": 2048,
+      "accelerators": 32,
+      "boost": 3.13,
+      "game": 2.53,
+      "memoryType": "GDDR6",
+      "bus": 128,
+      "bandwidth": 320,
+      "power": 160,
+      "supply": 450
+    }
+  },
+  {
+    "sku": "RX-9060XT-8GB",
+    "name": "Radeon RX 9060 XT · 8 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html",
+      "vram": 8,
+      "architecture": "RDNA 4",
+      "units": 32,
+      "stream": 2048,
+      "accelerators": 32,
+      "boost": 3.13,
+      "game": 2.53,
+      "memoryType": "GDDR6",
+      "bus": 128,
+      "bandwidth": 320,
+      "power": 150,
+      "supply": 450
+    }
+  },
+  {
+    "sku": "RYZEN-7600",
+    "name": "Ryzen 5 7600",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+      "architecture": "Zen 4",
+      "cores": 6,
+      "threads": 12,
+      "turbo": 5.1,
+      "base": 3.8,
+      "cache": 32,
+      "secondLevel": 6,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7600X",
+    "name": "Ryzen 5 7600X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+      "architecture": "Zen 4",
+      "cores": 6,
+      "threads": 12,
+      "turbo": 5.3,
+      "base": 4.7,
+      "cache": 32,
+      "secondLevel": 6,
+      "tdp": 105,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7700",
+    "name": "Ryzen 7 7700",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700.html",
+      "architecture": "Zen 4",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5.3,
+      "base": 3.8,
+      "cache": 32,
+      "secondLevel": 8,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7700X",
+    "name": "Ryzen 7 7700X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
+      "architecture": "Zen 4",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5.4,
+      "base": 4.5,
+      "cache": 32,
+      "secondLevel": 8,
+      "tdp": 105,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7800X3D",
+    "name": "Ryzen 7 7800X3D",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+      "architecture": "Zen 4",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5,
+      "base": 4.2,
+      "cache": 96,
+      "secondLevel": 8,
+      "tdp": 120,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7900",
+    "name": "Ryzen 9 7900",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900.html",
+      "architecture": "Zen 4",
+      "cores": 12,
+      "threads": 24,
+      "turbo": 5.4,
+      "base": 3.7,
+      "cache": 64,
+      "secondLevel": 12,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7900X",
+    "name": "Ryzen 9 7900X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900x.html",
+      "architecture": "Zen 4",
+      "cores": 12,
+      "threads": 24,
+      "turbo": 5.6,
+      "base": 4.7,
+      "cache": 64,
+      "secondLevel": 12,
+      "tdp": 170,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7900X3D",
+    "name": "Ryzen 9 7900X3D",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7900x3d.html",
+      "architecture": "Zen 4",
+      "cores": 12,
+      "threads": 24,
+      "turbo": 5.6,
+      "base": 4.4,
+      "cache": 128,
+      "secondLevel": 12,
+      "tdp": 120,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7950X",
+    "name": "Ryzen 9 7950X",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x.html",
+      "architecture": "Zen 4",
+      "cores": 16,
+      "threads": 32,
+      "turbo": 5.7,
+      "base": 4.5,
+      "cache": 64,
+      "secondLevel": 16,
+      "tdp": 170,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-7950X3D",
+    "name": "Ryzen 9 7950X3D",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-9-7950x3d.html",
+      "architecture": "Zen 4",
+      "cores": 16,
+      "threads": 32,
+      "turbo": 5.7,
+      "base": 4.2,
+      "cache": 128,
+      "secondLevel": 16,
+      "tdp": 120,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9900X3D",
+    "name": "Ryzen 9 9900X3D",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x3d.html",
+      "architecture": "Zen 5",
+      "cores": 12,
+      "threads": 24,
+      "turbo": 5.5,
+      "base": 4.4,
+      "cache": 128,
+      "secondLevel": 12,
+      "tdp": 120,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9850X3D",
+    "name": "Ryzen 7 9850X3D",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+      "architecture": "Zen 5",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5.6,
+      "base": 4.7,
+      "cache": 96,
+      "secondLevel": 8,
+      "tdp": 120,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-9600",
+    "name": "Ryzen 5 9600",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600.html",
+      "architecture": "Zen 5",
+      "cores": 6,
+      "threads": 12,
+      "turbo": 5.2,
+      "base": 3.8,
+      "cache": 32,
+      "secondLevel": 6,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5600,
+      "graphics": "AMD Radeon™ Graphics"
+    }
+  },
+  {
+    "sku": "RYZEN-8700G",
+    "name": "Ryzen 7 8700G",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700g.html",
+      "architecture": "Zen 4",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5.1,
+      "base": 4.2,
+      "cache": 16,
+      "secondLevel": 8,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ 780M"
+    }
+  },
+  {
+    "sku": "RYZEN-8600G",
+    "name": "Ryzen 5 8600G",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
+      "architecture": "Zen 4",
+      "cores": 6,
+      "threads": 12,
+      "turbo": 5,
+      "base": 4.3,
+      "cache": 16,
+      "secondLevel": 6,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ 760M"
+    }
+  },
+  {
+    "sku": "RYZEN-8500G",
+    "name": "Ryzen 5 8500G",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8500g.html",
+      "architecture": "2x Zen 4 , 4x Zen 4c",
+      "cores": 6,
+      "threads": 12,
+      "turbo": 5,
+      "base": 3.5,
+      "cache": 16,
+      "secondLevel": 6,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "AMD Radeon™ 740M"
+    }
+  },
+  {
+    "sku": "RYZEN-8400F",
+    "name": "Ryzen 5 8400F",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
+      "architecture": "Zen 4",
+      "cores": 6,
+      "threads": 12,
+      "turbo": 4.7,
+      "base": 4.2,
+      "cache": 16,
+      "secondLevel": 6,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "Discrete Graphics Card Required"
+    }
+  },
+  {
+    "sku": "RYZEN-8700F",
+    "name": "Ryzen 7 8700F",
+    "brand": "AMD",
+    "category": "cpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700f.html",
+      "architecture": "Zen 4",
+      "cores": 8,
+      "threads": 16,
+      "turbo": 5,
+      "base": 4.1,
+      "cache": 16,
+      "secondLevel": 8,
+      "tdp": 65,
+      "socket": "AM5",
+      "memory": 5200,
+      "graphics": "Discrete Graphics Card Required"
+    }
+  },
+  {
+    "sku": "RX-7900XTX-24GB",
+    "name": "Radeon RX 7900 XTX · 24 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+      "vram": 24,
+      "architecture": "RDNA 3",
+      "units": 96,
+      "stream": 6144,
+      "accelerators": 96,
+      "boost": 2.5,
+      "game": 2.3,
+      "memoryType": "GDDR6",
+      "bus": 384,
+      "bandwidth": 960,
+      "power": 355,
+      "supply": 800
+    }
+  },
+  {
+    "sku": "RX-7900XT-20GB",
+    "name": "Radeon RX 7900 XT · 20 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html",
+      "vram": 20,
+      "architecture": "RDNA 3",
+      "units": 84,
+      "stream": 5376,
+      "accelerators": 84,
+      "boost": 2.4,
+      "game": 2,
+      "memoryType": "GDDR6",
+      "bus": 320,
+      "bandwidth": 800,
+      "power": 315,
+      "supply": 750
+    }
+  },
+  {
+    "sku": "RX-7800XT-16GB",
+    "name": "Radeon RX 7800 XT · 16 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html",
+      "vram": 16,
+      "architecture": "RDNA 3",
+      "units": 60,
+      "stream": 3840,
+      "accelerators": 60,
+      "boost": 2.43,
+      "game": 2.124,
+      "memoryType": "GDDR6",
+      "bus": 256,
+      "bandwidth": 624,
+      "power": 263,
+      "supply": 700
+    }
+  },
+  {
+    "sku": "RX-7700XT-12GB",
+    "name": "Radeon RX 7700 XT · 12 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html",
+      "vram": 12,
+      "architecture": "RDNA 3",
+      "units": 54,
+      "stream": 3456,
+      "accelerators": 54,
+      "boost": 2.544,
+      "game": 2.171,
+      "memoryType": "GDDR6",
+      "bus": 192,
+      "bandwidth": 432,
+      "power": 245,
+      "supply": 700
+    }
+  },
+  {
+    "sku": "RX-7600XT-16GB",
+    "name": "Radeon RX 7600 XT · 16 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html",
+      "vram": 16,
+      "architecture": "RDNA 3",
+      "units": 32,
+      "stream": 2048,
+      "accelerators": 32,
+      "boost": 2.755,
+      "game": 2.47,
+      "memoryType": "GDDR6",
+      "bus": 128,
+      "bandwidth": 288,
+      "power": 190,
+      "supply": 600
+    }
+  },
+  {
+    "sku": "RX-7600-8GB",
+    "name": "Radeon RX 7600 · 8 GB",
+    "brand": "AMD",
+    "category": "gpus",
+    "specs": {
+      "manufacturerUrl": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html",
+      "vram": 8,
+      "architecture": "RDNA 3",
+      "units": 32,
+      "stream": 2048,
+      "accelerators": 32,
+      "boost": 2.655,
+      "game": 2.25,
+      "memoryType": "GDDR6",
+      "bus": 128,
+      "bandwidth": 288,
+      "power": 165,
+      "supply": 550
+    }
+  }
+]

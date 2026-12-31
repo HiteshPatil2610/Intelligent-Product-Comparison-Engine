@@ -1,3 +1,4 @@
+import { benchmarkFields, withMeasurements } from './measurements.js'
 import { computeProfiles } from './compute.js'
 import { storageProfiles } from './storage.js'
 import { deskProfiles } from './desk.js'
@@ -187,8 +188,9 @@ const profiles = {
 export const hardwareCategories = {}
 export const hardwareProducts = []
 
-for (const [category, { label, description, models, groups }] of Object.entries(profiles)) {
-  const specs = { manufacturerUrl: { type: 'url', label: 'Manufacturer' } }
+for (const [category, { label, description, models, groups, extra }] of Object.entries(profiles)) {
+  const { specs: metrics, sources, retrieved } = benchmarkFields(category)
+  const specs = { ...metrics, manufacturerUrl: { type: 'url', label: 'Manufacturer' } }
   const products = models.map(([sku, brand, name, manufacturerUrl]) =>
     ({ sku, brand, name, category, specs: { manufacturerUrl } }))
   for (const [group, rows] of Object.entries(groups)) {
@@ -202,6 +204,9 @@ for (const [category, { label, description, models, groups }] of Object.entries(
       products.forEach((product, i) => { product.specs[key] = values[i] })
     }
   }
-  hardwareCategories[category] = { label, description, common: {}, specs, fixedBands: true }
-  hardwareProducts.push(...products)
+  for (const [key, [title, unit, type = 'number']] of Object.entries(extra ?? {})) {
+    specs[key] = { label: title, unit, type, group: 'AMD specifications', vendor: 'AMD' }
+  }
+  hardwareCategories[category] = { label, description, common: {}, specs, fixedBands: true, sources, retrieved }
+  hardwareProducts.push(...products.map(withMeasurements))
 }
