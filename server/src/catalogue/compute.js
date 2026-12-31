@@ -55,7 +55,7 @@ export const computeProfiles = {
         memoryType: ['Memory type', '', Array(4).fill('GDDR7')],
         bus: ['Memory bus', 'bit', [512, 256, 256, 192]],
         bandwidth: ['Memory bandwidth', 'GB/s', [1792, 960, 896, 672], [15, 0, 2000]],
-        power: ['Total graphics power', 'W', [575, 360, 300, 250], [10, 150, 600, 'lower']],
+        power: ['Total graphics power', 'W', [575, 360, 300, 250], [10, 100, 600, 'lower']],
         supply: ['Required system power', 'W', [1000, 850, 750, 650]],
         temperature: ['Max GPU temperature', '°C', [90, 88, 88, 85]]
       }

@@ -45,3 +45,7 @@ Atlas now holds 35 real devices across seven categories and 16 fictional example
 ## PC hardware, tablets and earbuds
 
 Added 32 sourced records in eight categories, bringing the catalogue to 67 real products and 16 fictional examples. Atlas received all 32 new SKUs. The 15 real categories support Budget and custom weights. There are 49 named API presets across the 17 categories including demos. Source links are stored with each product. Review manufacturer test conditions and benchmark versions before adding new hardware families.
+
+## Phase 5 · Product imports
+
+Added a validated, insert-only CLI and an offline snapshot of six Intel CPUs and four NVIDIA GPU configurations. The catalogue now has 77 real products plus 16 demo entries. The first Atlas import inserted 10 and the repeat preserved all 10. The GPU power band now starts at 100 W to distinguish the lower-power cards. See README for the preview and apply workflow. Live extraction is limited to the configured model list.

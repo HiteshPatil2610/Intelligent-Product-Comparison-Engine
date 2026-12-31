@@ -4,7 +4,7 @@
 
 ## Phase 4 · Comparison API
 
-The catalogue contains 67 real products across 15 categories. Each comparison links to the manufacturer, and phones and tablets include Geekbench snapshots. Two separate demo categories contain 16 fictional accessories. Use Differences only and Show points to inspect the results. Connection diagnostics live at /status.
+The catalogue contains 77 real products across 15 categories. Each comparison links to the manufacturer, and phones and tablets include Geekbench snapshots. Two separate demo categories contain 16 fictional accessories. Use Differences only and Show points to inspect the results. Connection diagnostics live at /status.
 
 | Category | Models | Usage presets |
 | --- | ---: | --- |
@@ -15,8 +15,8 @@ The catalogue contains 67 real products across 15 categories. Each comparison li
 | Gaming mice | 5 | Competitive gaming, Productivity |
 | Game controllers | 5 | Competitive, Couch gaming |
 | Power banks | 4 | Travel, Fast charging |
-| Processors | 4 | Gaming, Rendering, Compact PC |
-| Graphics cards | 4 | Ray tracing, Local AI, Video editing, Power limited |
+| Processors | 10 | Gaming, Rendering, Compact PC |
+| Graphics cards | 8 | Ray tracing, Local AI, Video editing, Power limited |
 | Monitors | 4 | Esports, Productivity, Console |
 | Mechanical keyboards | 4 | Gaming, Spreadsheets, Programming, Travel |
 | NVMe SSDs | 4 | Game library, Video editing, System drive |
@@ -43,7 +43,7 @@ Open [the development page](http://127.0.0.1:5173). Stop both processes with Ctr
 
 ## Try the API without Atlas
 
-Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with 83 catalogue entries. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
+Run `npm.cmd run demo` instead of `npm.cmd run dev` to start only the read-only API with 93 catalogue entries. This mode skips MongoDB and reports "demo" in the health response. Open these paths at http://127.0.0.1:5000 using the default port.
 
 | GET path | Response |
 |---|---|
@@ -93,3 +93,22 @@ Select two to four different SKUs in one category. Omit both preset and weights 
 Open Adjust priorities to change feature weights locally or reset defaults. The displayed percentages are normalized. A slider at zero removes that criterion. The app flags a narrow lead below one point. Source data is a snapshot refreshed on page reload. These scores express selected priorities and do not estimate buyer satisfaction.
 
 Run `node benchmark.mjs` to time just the scoring calculation. See [the scoring notes](context/comparison-engine.md) for the curves and [the separate CPU experiment](experiments/cpu/README.md) for prediction metrics.
+
+## Product importer
+
+Run from the project root after installing dependencies. Previewing does not require MongoDB. Live mode reads six Intel specification pages and the [NVIDIA comparison table](https://www.nvidia.com/en-gb/geforce/graphics-cards/compare/). The [source adapter](server/src/importer/sources.js) lists the supported models. Bandwidth is maintained separately from the [RTX 50 series specifications](https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/). The importer runs on demand.
+
+```powershell
+# Preview the live feed and save a new file for review
+npm.cmd run import -- --live --save preview.json
+
+# Validate a previously reviewed JSON file offline
+npm.cmd run import -- --file preview.json
+
+# Insert only missing SKUs in the database configured in server/.env
+npm.cmd run import -- --file preview.json --apply
+```
+
+The save option requires a new filename. Check specifications before using `--apply`. A file is an array of 1–1,000 products like [the checked-in snapshot](server/src/catalogue/imported.json). Each item needs sku, category, brand, name and specs. All 15 real categories accept JSON files. Use the exact field keys and units from `GET /api/categories`, including all scored fields and source URLs. SKUs are trimmed and uppercased. Missing required values, duplicate identifiers in one file, unknown fields and invalid types stop validation before any database writes.
+
+Existing records stay unchanged even when the source changes. A database failure can leave a partial batch, so rerun after fixing the cause. The checked-in snapshot is included in demo and seed mode. Other imports affect only the configured database. Refresh the browser after an import. The live parsers rely on vendor table layouts and may need maintenance when those pages change.

@@ -1,3 +1,4 @@
+import imported from './imported.json' with { type: 'json' }
 import { additionalProducts } from './expansion.js'
 // Fictional demonstration products. Prices in these tables are whole rupees.
 import { hardwareProducts } from './hardware.js'
@@ -35,5 +36,6 @@ export const samples = [
   ...buildSamples('power-banks', powerBanks),
   ...phones,
   ...hardwareProducts,
-  ...additionalProducts
+  ...additionalProducts,
+  ...imported
 ]

@@ -3,7 +3,7 @@ import { Product } from '../src/catalogue/product.js'
 import { samples } from '../src/catalogue/samples.js'
 
 it('validates all seeded unique samples including missing optional specs', async () => {
-  expect(new Set(samples.map(item => item.sku)).size).toBe(83)
+  expect(new Set(samples.map(item => item.sku)).size).toBe(samples.length)
   for (const item of samples) await new Product(item).validate()
 })
 

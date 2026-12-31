@@ -1,3 +1,4 @@
+import { samples } from '../src/catalogue/samples.js'
 import request from 'supertest'
 import { expect, it } from 'vitest'
 import { createApp } from '../src/app.js'
@@ -14,7 +15,7 @@ it('serves category metadata even without MongoDB', async () => {
 
 it('lists all seeded products ordered by SKU', async () => {
   const { body } = await request(app).get('/api/products').expect(200)
-  expect(body).toHaveLength(83)
+  expect(body).toHaveLength(samples.length)
   expect(body.map(p => p.sku)).toEqual(body.map(p => p.sku).sort())
 })
 
